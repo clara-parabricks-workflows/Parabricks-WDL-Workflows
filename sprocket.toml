@@ -1,0 +1,13 @@
+#:schema https://raw.githubusercontent.com/stjude-rust-labs/sprocket/refs/heads/main/jsonschemas/sprocket.toml.json
+
+[check]
+disable = ["ContainerUri", "UnusedInput", "FlaggedComment"]
+deny_warnings = true
+hide_notes = true
+
+[check.rules.BashSetSyntax]
+severity = "warning"
+bash_set_options = ["errexit", "pipefail"]
+
+[doc]
+github_url = "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows"

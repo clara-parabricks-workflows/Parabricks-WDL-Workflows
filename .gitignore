@@ -2,3 +2,8 @@ data
 runs
 test/fixtures
 out
+docs
+womtool-*.jar
+cromwell-*.jar
+.sprocketignore
+module-lock.json

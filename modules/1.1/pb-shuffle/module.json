@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openwdl/wdl/8199dd7e3f17322e827225d6e6bc886dac139207/modules/schemas/module.schema.json",
+  "name": "pb-shuffle",
+  "license": "Apache-2.0",
+  "authors": [
+    "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro"
+  ],
+  "description": "WDL 1.1 module for NVIDIA Clara Parabricks GPU-accelerated DeepVariant training TFRecord shuffling (pbrun shuffle)",
+  "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",
+  "homepage": "https://docs.nvidia.com/clara/parabricks/",
+  "entrypoint": "pb-shuffle.wdl",
+  "readme": "README.md",
+  "tools": [
+    {
+      "name": "clara-parabricks-deepvariant-train",
+      "version": "4.3.2-1",
+      "license": "LicenseRef-NVIDIA-Parabricks-EULA",
+      "url": "https://docs.nvidia.com/clara/parabricks/v4.8.0/tutorials/deep-variant-training-using-parabricks.html"
+    }
+  ],
+  "exclude": [
+    "testrun_hpc.wdl"
+  ]
+}

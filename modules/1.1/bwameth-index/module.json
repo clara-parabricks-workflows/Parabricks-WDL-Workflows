@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openwdl/wdl/8199dd7e3f17322e827225d6e6bc886dac139207/modules/schemas/module.schema.json",
+  "name": "bwameth-index",
+  "license": "Apache-2.0",
+  "authors": [
+    "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro"
+  ],
+  "description": "WDL 1.1 module for building bwa-meth bisulfite reference indices packaged as a compressed tarball",
+  "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",
+  "homepage": "https://docs.nvidia.com/clara/parabricks/",
+  "entrypoint": "bwameth-index.wdl",
+  "readme": "README.md",
+  "tools": [
+    {
+      "name": "bwa-meth",
+      "version": "0.2.7",
+      "license": "MIT",
+      "url": "https://github.com/brentp/bwa-meth"
+    }
+  ],
+  "exclude": [
+    "testrun.wdl"
+  ]
+}

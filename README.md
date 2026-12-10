@@ -1,83 +1,174 @@
-# Parabricks WDL
+# NVIDIA Clara Parabricks WDL Workflows
 
-This is a repository of WDL workflow files for popular Parabricks tools.
+A collection of modular, GPU-accelerated [Workflow Description Language (WDL)](https://openwdl.org/) modules and end-to-end pipelines for [NVIDIA Clara Parabricks](https://docs.nvidia.com/clara/parabricks/v4.8.0/), supporting both **WDL 1.1** and **WDL 1.2** and following [WILDS WDL Library](https://github.com/getwilds/wilds-wdl-library) conventions.
 
-## Table of Contents
+## Repository Structure
 
-- [Quick Start](#quick-start)
-- [Full Tutorial](#full-tutorial)
-  - [Install Sprocket](#install-sprocket)
-  - [Run the tests](#run-the-tests)
-- [Future Work](#future-work)
-
-## Quick Start 
-
-To get up and running with this repository as quickly as possible, use the commands below. 
-
-```
-# Clone the repo and cd into directory 
-git clone https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows.git
-cd parabricks-wdl
-
-# Install Sprocket
-curl https://sh.rustup.rs -sSf | sh
-cargo install sprocket --locked
-
-# Download all the test data 
-make 
-
-# Run the full test suite  
-sprocket dev test
+```text
+Parabricks-WDL-Workflows/
+├── modules/
+│   ├── 1.1/                  # WDL 1.1 modules (31 Parabricks pb-* + 4 local helpers)
+│   └── 1.2/                  # WDL 1.2 modules (31 Parabricks pb-* + 4 local helpers)
+├── pipelines/
+│   ├── 1.1/                  # WDL 1.1 end-to-end pipelines (16 pb-* workflows)
+│   └── 1.2/                  # WDL 1.2 end-to-end pipelines (16 pb-* workflows)
+├── .github/
+│   ├── scripts/              # module.json validator & Sprocket doc helpers
+│   └── workflows/            # CI linting and documentation build workflows
+├── sprocket.toml             # Sprocket linter and documentation config
+├── Makefile                  # Lint, test, and docs targets
+├── .dockstore.yml            # Dockstore tool & workflow registrations
+└── CITATION.cff              # Citation metadata
 ```
 
-## Full Tutorial 
+- **Parabricks modules** use the `pb-` prefix (`pb-fq2bam`, `pb-deepvariant`, etc.) and pin `nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1` (or `nvcr.io/nvidia/clara/deepvariant_train:4.3.2-1` for accelerated DeepVariant training preprocessing).
+- **Local non-Parabricks helper modules** omit the `pb-` prefix (`samtools-faidx`, `bwameth-index`, `starfusion-build`, `deepvariant-model-train`) and complement reusable modules imported from [WILDS WDL Library](https://github.com/getwilds/wilds-wdl-library) (`ww-bwa`, `ww-star`, `ww-testdata`).
+- **Direct reference inputs**: All modules accept reference files directly (`reference_fasta`, `reference_fasta_fai`, `bwa_index_tar`, etc.) with no shared structs or cross-module imports.
 
-### Install Sprocket 
+## WDL 1.1 vs. WDL 1.2
 
-Install [Rust](https://rust-lang.org/) using [rustup](https://rustup.rs/). This will also install [Cargo](https://doc.rust-lang.org/cargo/), the Rust package manager 
+| Feature | WDL 1.1 (`1.1/`) | WDL 1.2 (`1.2/`) |
+| --- | --- | --- |
+| Header | `version 1.1` | `version 1.2` |
+| Resource blocks | `runtime { docker, cpu, memory, gpu }` | `requirements { container, cpu, memory, gpu }` + `hints { gpu }` |
+| Directory I/O (`qc_metrics`, genome libraries, checkpoints) | Compressed `.tar.gz` `File` | Native `Directory` (plus `.tar.gz` compatibility where consuming WILDS WDL 1.0 tasks) |
+| `call` syntax | Explicit `input:` block | Implicit `input:` block |
+| Supported engines / validators | Sprocket, miniWDL, WOMtool / Cromwell | Sprocket, miniWDL |
 
+## Module Catalog
+
+### Parabricks v4.8.0 Modules (29 tools — `clara-parabricks:4.8.0-1`)
+
+#### FASTQ / BAM Processing (9)
+| Module | Parabricks Tool | Description |
+| --- | --- | --- |
+| `pb-applybqsr` | `pbrun applybqsr` | Apply base quality score recalibration to a BAM/CRAM |
+| `pb-bam2fq` | `pbrun bam2fq` | Convert BAM/CRAM to FASTQ files |
+| `pb-bamsort` | `pbrun bamsort` | Coordinate- or queryname-sort a BAM/CRAM |
+| `pb-bqsr` | `pbrun bqsr` | Compute BQSR recalibration table |
+| `pb-fq2bam` | `pbrun fq2bam` | BWA-MEM alignment, sorting, duplicate marking, and optional BQSR |
+| `pb-fq2bam-meth` | `pbrun fq2bam_meth` | Bisulfite-aware bwa-meth alignment and BAM preprocessing |
+| `pb-giraffe` | `pbrun giraffe` | vg giraffe pangenome alignment with sorting and duplicate marking |
+| `pb-markdup` | `pbrun markdup` | Mark duplicate reads in a coordinate-sorted BAM/CRAM |
+| `pb-minimap2` | `pbrun minimap2` | GPU-accelerated minimap2 long-read and short-read alignment |
+
+#### Variant Calling (13)
+| Module | Parabricks Tool | Description |
+| --- | --- | --- |
+| `pb-deepsomatic` | `pbrun deepsomatic` | Tumor/normal or tumor-only somatic calling with DeepSomatic |
+| `pb-deepvariant` | `pbrun deepvariant` | Germline variant calling with DeepVariant |
+| `pb-deepvariant-germline` | `pbrun deepvariant_germline` | Combined `fq2bam` + DeepVariant germline pipeline |
+| `pb-germline` | `pbrun germline` | Combined `fq2bam` + HaplotypeCaller germline pipeline |
+| `pb-haplotypecaller` | `pbrun haplotypecaller` | GATK HaplotypeCaller germline variant calling |
+| `pb-mutectcaller` | `pbrun mutectcaller` | GATK Mutect2 somatic variant calling |
+| `pb-ont-germline` | `pbrun ont_germline` | Oxford Nanopore `minimap2` + DeepVariant germline pipeline |
+| `pb-pacbio-germline` | `pbrun pacbio_germline` | PacBio HiFi `minimap2` + DeepVariant germline pipeline |
+| `pb-pangenome-aware-deepvariant` | `pbrun pangenome_aware_deepvariant` | Pangenome-aware DeepVariant variant calling |
+| `pb-pangenome-germline` | `pbrun pangenome_germline` | Combined `giraffe` + pangenome-aware DeepVariant pipeline |
+| `pb-postpon` | `pbrun postpon` | Create a Mutect2 Panel of Normals (PON) VCF |
+| `pb-prepon` | `pbrun prepon` | Generate normal sample VCF for Panel of Normals |
+| `pb-somatic` | `pbrun somatic` | Combined tumor/normal `fq2bam` + Mutect2 somatic pipeline |
+
+#### RNA (2)
+| Module | Parabricks Tool | Description |
+| --- | --- | --- |
+| `pb-rna-fq2bam` | `pbrun rna_fq2bam` | STAR-based RNA-seq alignment, sorting, and duplicate marking |
+| `pb-starfusion` | `pbrun starfusion` | STAR-Fusion chimeric transcript and gene fusion detection |
+
+#### Quality Control, Variant & GVCF Processing (5)
+| Module | Parabricks Tool | Description |
+| --- | --- | --- |
+| `pb-bammetrics` | `pbrun bammetrics` | Picard CollectWgsMetrics equivalent |
+| `pb-collectmultiplemetrics` | `pbrun collectmultiplemetrics` | Picard CollectMultipleMetrics equivalent |
+| `pb-dbsnp` | `pbrun dbsnp` | Annotate a VCF with dbSNP IDs |
+| `pb-genotypegvcf` | `pbrun genotypegvcf` | GATK GenotypeGVCFs joint genotyping |
+| `pb-indexgvcf` | `pbrun indexgvcf` | Index a GVCF file |
+
+### Accelerated DeepVariant Training Modules (2 tools — `deepvariant_train:4.3.2-1`)
+
+| Module | Parabricks Tool | Description |
+| --- | --- | --- |
+| `pb-make-examples` | `pbrun make_examples` | GPU-accelerated DeepVariant training example generation |
+| `pb-shuffle` | `pbrun shuffle` | Parallel TFRecord shuffling and `dataset_config.pbtxt` generation |
+
+### Local Non-Parabricks Helper Modules (4 tools)
+
+| Module | Container | Description |
+| --- | --- | --- |
+| `samtools-faidx` | `getwilds/samtools:1.19` | Generate a `.fai` FASTA index |
+| `bwameth-index` | `quay.io/biocontainers/bwameth:0.2.7--pyh7cba7a3_0` | Build a bwa-meth bisulfite reference index tarball |
+| `starfusion-build` | `trinityctat/starfusion:1.13.0` | Build a CTAT genome resource library for STAR-Fusion |
+| `deepvariant-model-train` | `google/deepvariant:1.6.1-gpu` | Run DeepVariant `model_train` and `model_eval` |
+
+## Pipeline Catalog (16 Workflows)
+
+Every pipeline accepts pre-built indexes as optional inputs (`File?` / `Directory?`) and conditionally runs index-building tasks only when an index is omitted.
+
+| Pipeline | Complexity | Description |
+| --- | --- | --- |
+| `pb-fq2bam` | Basic | FASTQ-to-BAM alignment (`ww-bwa` + `samtools-faidx` + `pb-fq2bam`) |
+| `pb-fq2bam-meth` | Basic | Methylation FASTQ-to-BAM (`bwameth-index` + `samtools-faidx` + `pb-fq2bam-meth`) |
+| `pb-deepvariant` | Basic | Germline calling with DeepVariant (`samtools-faidx` + `pb-deepvariant`) |
+| `pb-haplotypecaller` | Basic | Germline calling with HaplotypeCaller (`samtools-faidx` + `pb-haplotypecaller`) |
+| `pb-mutectcaller` | Basic | Tumor/normal somatic calling with Mutect2 (`samtools-faidx` + `pb-mutectcaller`) |
+| `pb-minimap2` | Basic | Long-read alignment with minimap2 (`samtools-faidx` + `pb-minimap2`) |
+| `pb-germline` | Basic | End-to-end short-read `fq2bam` + HaplotypeCaller (`ww-bwa` + `samtools-faidx` + `pb-germline`) |
+| `pb-deepvariant-germline` | Basic | End-to-end short-read `fq2bam` + DeepVariant (`ww-bwa` + `samtools-faidx` + `pb-deepvariant-germline`) |
+| `pb-somatic` | Basic | End-to-end tumor/normal `fq2bam` + Mutect2 (`ww-bwa` + `samtools-faidx` + `pb-somatic`) |
+| `pb-pangenome-germline` | Basic | End-to-end `giraffe` + pangenome-aware DeepVariant (`samtools-faidx` + `pb-pangenome-germline`) |
+| `pb-ont-germline` | Basic | End-to-end Oxford Nanopore `minimap2` + DeepVariant (`samtools-faidx` + `pb-ont-germline`) |
+| `pb-pacbio-germline` | Basic | End-to-end PacBio HiFi `minimap2` + DeepVariant (`samtools-faidx` + `pb-pacbio-germline`) |
+| `pb-rna-fq2bam` | Basic | RNA-seq alignment (`ww-star` + `samtools-faidx` + `pb-rna-fq2bam`) |
+| `pb-starfusion` | Intermediate | RNA-seq alignment + STAR-Fusion (`ww-star` + `starfusion-build` + `pb-rna-fq2bam` + `pb-starfusion`) |
+| `pb-deepvariant-train-prep` | Basic | GPU-accelerated DeepVariant training & validation example preparation (`pb-make-examples` + `pb-shuffle`) |
+| `pb-deepvariant-train` | Intermediate | End-to-end DeepVariant custom model training & evaluation (`pb-make-examples` + `pb-shuffle` + `deepvariant-model-train`) |
+
+## Quick Start
+
+### Prerequisites
+
+- [Sprocket](https://sprocket.bio/) (`>= 0.35.0`) — recommended for WDL 1.1 and WDL 1.2
+- [miniWDL](https://miniwdl.readthedocs.io/) (optional, for linting & execution)
+- Java 17+ (optional, for WOMtool / Cromwell on WDL 1.1)
+- NVIDIA GPU + NVIDIA Container Toolkit (for executing GPU tasks)
+
+### Static Validation & Linting
+
+```bash
+# Run all linters across WDL 1.1 and 1.2 modules and pipelines
+make lint
+
+# Run individual linters or scope by version/type/name
+make lint_sprocket VERSION=1.2 TYPE=modules NAME=pb-fq2bam
+make lint_miniwdl VERSION=1.1 TYPE=pipelines
+make lint_womtool VERSION=1.1
+make lint_module_json
 ```
-curl https://sh.rustup.rs -sSf | sh
+
+### Running Tests
+
+```bash
+# Run a CPU-only helper module test locally
+make run_sprocket VERSION=1.1 TYPE=modules NAME=samtools-faidx TARGET=ci
+
+# Run a GPU module or pipeline test on a GPU-enabled host
+make run_sprocket VERSION=1.2 TYPE=pipelines NAME=pb-fq2bam TARGET=hpc
+
+# Run a WDL 1.1 workflow with miniWDL or Cromwell
+make run_miniwdl VERSION=1.1 TYPE=pipelines NAME=pb-deepvariant TARGET=hpc
+make run_cromwell VERSION=1.1 TYPE=pipelines NAME=pb-deepvariant TARGET=hpc
 ```
 
-Install [Sprocket](https://sprocket.bio/) using Cargo 
+### Building Documentation
 
-```
-cargo install sprocket --locked
-```
+```bash
+# Generate static HTML documentation with Sprocket
+make docs-preview
 
-Hint: If OpenSSL issues arise, then users may need to run `sudo apt install libssl-dev`
-
-### Download the test data 
-
-To download all the test data run: 
-
-```
-make
+# Serve documentation locally
+make docs-serve
 ```
 
-To download data just for one test, just append the directory name: 
+## License
 
-```
-make fq2bam
-```
-
-### Run the tests 
-
-This repo uses the Sprocket unit testing framework. See the [documentation](https://sprocket.bio/subcommands/test.html) for more information. 
-
-To run the full test suite use: 
-
-```
-sprocket dev test
-```
-
-To run a specific test specify the root directory with `-w` and provide the directory name. See the `fq2bam` example below: 
-
-```
-sprocket dev test -w . fq2bam
-```
-
-## Future Work 
-
-* Add CI to repo 
+This repository is licensed under the [Apache License 2.0](LICENSE).

@@ -1,0 +1,21 @@
+{
+  "pb_fq2bam.reads": [
+    "/path/to/sample_R1.fastq.gz",
+    "/path/to/sample_R2.fastq.gz"
+  ],
+  "pb_fq2bam.reference_fasta": "/path/to/reference.fa",
+  "pb_fq2bam.output_prefix": "sample_fq2bam",
+  "pb_fq2bam.output_fmt": "bam",
+  "pb_fq2bam.single_ended": false,
+  "pb_fq2bam.qc_metrics": false,
+  "pb_fq2bam.duplicate_metrics": false,
+  "pb_fq2bam.cpu_cores": 8,
+  "pb_fq2bam.memory_gb": 32,
+  "pb_fq2bam.num_gpus": 1,
+  "pb_fq2bam.gpu_enabled": true,
+  "pb_fq2bam.docker_image": "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1",
+  "pb_fq2bam.bwa_index_cpu_cores": 8,
+  "pb_fq2bam.bwa_index_memory_gb": 32,
+  "pb_fq2bam.faidx_cpu_cores": 2,
+  "pb_fq2bam.faidx_memory_gb": 4
+}

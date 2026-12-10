@@ -1,0 +1,14 @@
+{
+  "pb_deepvariant.in_bam": "/path/to/sample.bam",
+  "pb_deepvariant.in_bai": "/path/to/sample.bam.bai",
+  "pb_deepvariant.reference_fasta": "/path/to/reference.fa",
+  "pb_deepvariant.output_prefix": "sample_deepvariant",
+  "pb_deepvariant.gvcf": false,
+  "pb_deepvariant.cpu_cores": 8,
+  "pb_deepvariant.memory_gb": 32,
+  "pb_deepvariant.num_gpus": 1,
+  "pb_deepvariant.gpu_enabled": true,
+  "pb_deepvariant.docker_image": "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1",
+  "pb_deepvariant.faidx_cpu_cores": 2,
+  "pb_deepvariant.faidx_memory_gb": 4
+}

@@ -1,0 +1,24 @@
+{
+  "pb_somatic.tumor_reads": [
+    "/path/to/tumor_R1.fastq.gz",
+    "/path/to/tumor_R2.fastq.gz"
+  ],
+  "pb_somatic.normal_reads": [
+    "/path/to/normal_R1.fastq.gz",
+    "/path/to/normal_R2.fastq.gz"
+  ],
+  "pb_somatic.reference_fasta": "/path/to/reference.fa",
+  "pb_somatic.output_prefix": "sample_somatic",
+  "pb_somatic.output_fmt": "bam",
+  "pb_somatic.single_ended": false,
+  "pb_somatic.qc_metrics": false,
+  "pb_somatic.cpu_cores": 8,
+  "pb_somatic.memory_gb": 32,
+  "pb_somatic.num_gpus": 1,
+  "pb_somatic.gpu_enabled": true,
+  "pb_somatic.docker_image": "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1",
+  "pb_somatic.bwa_index_cpu_cores": 8,
+  "pb_somatic.bwa_index_memory_gb": 32,
+  "pb_somatic.faidx_cpu_cores": 2,
+  "pb_somatic.faidx_memory_gb": 4
+}

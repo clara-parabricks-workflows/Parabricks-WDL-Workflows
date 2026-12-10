@@ -1,0 +1,14 @@
+{
+  "pb_pacbio_germline.reference_fasta": "/path/to/reference/Homo_sapiens_assembly38.fasta",
+  "pb_pacbio_germline.reads_fq": "/path/to/samples/sample_pacbio_hifi.fastq.gz",
+  "pb_pacbio_germline.output_prefix": "sample_pacbio_germline",
+  "pb_pacbio_germline.output_fmt": "bam",
+  "pb_pacbio_germline.gvcf": false,
+  "pb_pacbio_germline.cpu_cores": 8,
+  "pb_pacbio_germline.memory_gb": 32,
+  "pb_pacbio_germline.num_gpus": 1,
+  "pb_pacbio_germline.gpu_enabled": true,
+  "pb_pacbio_germline.docker_image": "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1",
+  "pb_pacbio_germline.faidx_cpu_cores": 2,
+  "pb_pacbio_germline.faidx_memory_gb": 4
+}

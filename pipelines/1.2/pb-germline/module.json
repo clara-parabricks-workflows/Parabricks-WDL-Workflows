@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openwdl/wdl/8199dd7e3f17322e827225d6e6bc886dac139207/modules/schemas/module.schema.json",
+  "name": "pb-germline",
+  "license": "Apache-2.0",
+  "authors": [
+    "Gary Burnett <gburnett@nvidia.com>",
+    "NVIDIA Clara Parabricks Team"
+  ],
+  "description": "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated GATK germline variant calling (BWA-MEM + MarkDuplicates + BQSR + HaplotypeCaller) with automatic FASTA and BWA index generation.",
+  "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",
+  "homepage": "https://docs.nvidia.com/clara/parabricks/",
+  "entrypoint": "pb-germline.wdl",
+  "readme": "README.md",
+  "tools": [
+    {
+      "name": "clara-parabricks",
+      "version": "4.8.0-1",
+      "license": "LicenseRef-NVIDIA-Parabricks-EULA",
+      "url": "https://docs.nvidia.com/clara/parabricks/v4.8.0/tool-reference/tools/germline.html"
+    },
+    {
+      "name": "bwa",
+      "version": "0.7.17",
+      "license": "GPL-3.0-only",
+      "url": "https://github.com/lh3/bwa"
+    },
+    {
+      "name": "samtools",
+      "version": "1.19",
+      "license": "MIT",
+      "url": "https://www.htslib.org/"
+    }
+  ],
+  "dependencies": {
+    "samtools-faidx": {
+      "path": "../../../modules/1.2/samtools-faidx"
+    },
+    "pb-germline": {
+      "path": "../../../modules/1.2/pb-germline"
+    }
+  },
+  "exclude": [
+    "testrun_hpc.wdl"
+  ]
+}

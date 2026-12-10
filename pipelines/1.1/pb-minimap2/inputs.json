@@ -1,0 +1,12 @@
+{
+  "pb_minimap2.reference_fasta": "/path/to/reference/Homo_sapiens_assembly38.fasta",
+  "pb_minimap2.reference_fasta_fai": "/path/to/reference/Homo_sapiens_assembly38.fasta.fai",
+  "pb_minimap2.reads_fq": "/path/to/samples/sample_longreads.fastq.gz",
+  "pb_minimap2.output_fmt": "bam",
+  "pb_minimap2.output_prefix": "sample_minimap2",
+  "pb_minimap2.cpu_cores": 8,
+  "pb_minimap2.memory_gb": 32,
+  "pb_minimap2.num_gpus": 1,
+  "pb_minimap2.gpu_enabled": true,
+  "pb_minimap2.docker_image": "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1"
+}

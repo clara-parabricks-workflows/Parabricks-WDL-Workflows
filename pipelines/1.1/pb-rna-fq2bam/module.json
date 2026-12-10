@@ -1,0 +1,45 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openwdl/wdl/8199dd7e3f17322e827225d6e6bc886dac139207/modules/schemas/module.schema.json",
+  "name": "pb-rna-fq2bam",
+  "license": "Apache-2.0",
+  "authors": [
+    "Gary Burnett <gburnett@nvidia.com>",
+    "NVIDIA Clara Parabricks Team"
+  ],
+  "description": "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated RNA-Seq alignment using rna_fq2bam with conditional FASTA and STAR genome indexing",
+  "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",
+  "homepage": "https://docs.nvidia.com/clara/parabricks/",
+  "entrypoint": "pb-rna-fq2bam.wdl",
+  "readme": "README.md",
+  "tools": [
+    {
+      "name": "clara-parabricks",
+      "version": "4.8.0-1",
+      "license": "LicenseRef-NVIDIA-Parabricks-EULA",
+      "url": "https://docs.nvidia.com/clara/parabricks/v4.8.0/tool-reference/tools/rna_fq2bam.html"
+    },
+    {
+      "name": "samtools",
+      "version": "1.19",
+      "license": "MIT",
+      "url": "https://www.htslib.org/"
+    },
+    {
+      "name": "STAR",
+      "version": "2.7.6a",
+      "license": "MIT",
+      "url": "https://github.com/alexdobin/STAR"
+    }
+  ],
+  "dependencies": {
+    "samtools-faidx": {
+      "path": "../../../modules/1.1/samtools-faidx"
+    },
+    "pb-rna-fq2bam": {
+      "path": "../../../modules/1.1/pb-rna-fq2bam"
+    }
+  },
+  "exclude": [
+    "testrun_hpc.wdl"
+  ]
+}

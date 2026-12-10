@@ -1,0 +1,25 @@
+{
+  "pb_pangenome_germline.reads": [
+    "/path/to/samples/sample_R1.fastq.gz",
+    "/path/to/samples/sample_R2.fastq.gz"
+  ],
+  "pb_pangenome_germline.gbz_file": "/path/to/pangenome/graph.gbz",
+  "pb_pangenome_germline.min_file": "/path/to/pangenome/graph.min",
+  "pb_pangenome_germline.dist_file": "/path/to/pangenome/graph.dist",
+  "pb_pangenome_germline.zipcodes_file": "/path/to/pangenome/graph.zipcodes",
+  "pb_pangenome_germline.ref_paths": "/path/to/pangenome/graph.paths.sub",
+  "pb_pangenome_germline.reference_fasta": "/path/to/pangenome/graph.fa",
+  "pb_pangenome_germline.output_prefix": "sample_pangenome_germline",
+  "pb_pangenome_germline.output_fmt": "bam",
+  "pb_pangenome_germline.single_ended": false,
+  "pb_pangenome_germline.run_ref_verification": false,
+  "pb_pangenome_germline.sbx": false,
+  "pb_pangenome_germline.gvcf": false,
+  "pb_pangenome_germline.cpu_cores": 8,
+  "pb_pangenome_germline.memory_gb": 32,
+  "pb_pangenome_germline.num_gpus": 1,
+  "pb_pangenome_germline.gpu_enabled": true,
+  "pb_pangenome_germline.docker_image": "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1",
+  "pb_pangenome_germline.faidx_cpu_cores": 2,
+  "pb_pangenome_germline.faidx_memory_gb": 4
+}

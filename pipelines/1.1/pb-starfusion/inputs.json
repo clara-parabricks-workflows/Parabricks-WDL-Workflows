@@ -1,0 +1,24 @@
+{
+  "pb_starfusion.reads": [
+    "/path/to/samples/sample_R1.fastq.gz",
+    "/path/to/samples/sample_R2.fastq.gz"
+  ],
+  "pb_starfusion.reference_fasta": "/path/to/reference/Homo_sapiens_assembly38.fasta",
+  "pb_starfusion.reference_fasta_fai": "/path/to/reference/Homo_sapiens_assembly38.fasta.fai",
+  "pb_starfusion.reference_gtf": "/path/to/reference/gencode.v38.annotation.gtf",
+  "pb_starfusion.fusion_annot_lib": "/path/to/reference/CTAT_HumanFusionLib.dat.gz",
+  "pb_starfusion.annot_filter_rule": "/path/to/reference/AnnotFilterRule.pm",
+  "pb_starfusion.pfam_db": "current",
+  "pb_starfusion.dfam_db": "human",
+  "pb_starfusion.output_prefix": "sample_fusion",
+  "pb_starfusion.output_fmt": "bam",
+  "pb_starfusion.single_ended": false,
+  "pb_starfusion.qc_metrics": false,
+  "pb_starfusion.duplicate_metrics": false,
+  "pb_starfusion.read_files_command": "zcat",
+  "pb_starfusion.cpu_cores": 8,
+  "pb_starfusion.memory_gb": 32,
+  "pb_starfusion.num_gpus": 1,
+  "pb_starfusion.gpu_enabled": true,
+  "pb_starfusion.docker_image": "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1"
+}

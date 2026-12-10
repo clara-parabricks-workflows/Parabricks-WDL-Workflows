@@ -1,0 +1,80 @@
+# pb-fq2bam Pipeline (WDL 1.2)
+
+**Complexity Level:** Basic
+
+NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated BWA-MEM alignment, coordinate sorting, duplicate marking, and optional Base Quality Score Recalibration (BQSR) using `pbrun fq2bam`, with automatic reference index generation.
+
+## Overview
+
+This pipeline orchestrates reference indexing and GPU-accelerated alignment from raw FASTQ reads to a sorted, indexed BAM or CRAM file:
+
+1. **Conditional FASTA indexing (`samtools-faidx`)**: If `reference_fasta_fai` is omitted, builds `<reference>.fai` from `reference_fasta`.
+2. **Conditional BWA indexing (WILDS `ww-bwa`)**: If `bwa_index_tar` is omitted, builds a BWA index tarball from `reference_fasta`.
+3. **GPU-accelerated alignment (`pb-fq2bam`)**: Runs `pbrun fq2bam` using the resolved indices and optional BQSR known sites, interval files, duplicate metrics, and QC metrics.
+
+## Optional Index Auto-Build Behavior
+
+- Providing `reference_fasta_fai` skips `samtools_faidx`.
+- Providing `bwa_index_tar` skips `ww_bwa.bwa_index`.
+- Omitting either index triggers automatic index generation and resolves the resulting file via `select_first([...])`. Any newly built index is also exposed as an optional workflow output (`built_fasta_fai`, `built_bwa_index_tar`) for reuse.
+
+## Inputs
+
+| Name | Type | Default | Description |
+| --- | --- | --- | --- |
+| `reads` | `Array[File]` | *required* | FASTQ files to align (R1/R2 pairs for paired-end, or one or more files for single-ended) |
+| `reference_fasta` | `File` | *required* | Reference genome FASTA file |
+| `reference_fasta_fai` | `File?` | `None` | Optional pre-built FASTA index (`.fai`); auto-built if omitted |
+| `bwa_index_tar` | `File?` | `None` | Optional pre-built BWA index tarball; auto-built if omitted |
+| `interval_file` | `Array[File]?` | `None` | Optional interval files restricting BQSR regions |
+| `known_sites` | `Array[File]?` | `None` | Optional known variant sites VCF/VCF.GZ files for BQSR |
+| `output_fmt` | `String` | `"bam"` | Output format (`"bam"` or `"cram"`) |
+| `single_ended` | `Boolean` | `false` | Set to `true` for single-ended FASTQ reads |
+| `qc_metrics` | `Boolean` | `false` | Generate QC metrics directory |
+| `duplicate_metrics` | `Boolean` | `false` | Output duplicate marking metrics |
+| `output_prefix` | `String` | *required* | Prefix for output filenames |
+| `extra_args` | `Array[String]?` | `None` | Optional additional arguments passed to `pbrun fq2bam` |
+| `cpu_cores` | `Int` | `8` | CPU cores allocated for `pb-fq2bam` |
+| `memory_gb` | `Int` | `32` | Memory in GB allocated for `pb-fq2bam` |
+| `num_gpus` | `Int` | `1` | Number of GPUs for `pb-fq2bam` |
+| `gpu_enabled` | `Boolean` | `true` | Enable GPU execution requirement |
+| `docker_image` | `String` | `"nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1"` | Parabricks container image URI |
+| `bwa_index_cpu_cores` | `Int` | `8` | CPU cores for conditional BWA index generation |
+| `bwa_index_memory_gb` | `Int` | `32` | Memory in GB for conditional BWA index generation |
+| `faidx_cpu_cores` | `Int` | `2` | CPU cores for conditional `samtools faidx` |
+| `faidx_memory_gb` | `Int` | `4` | Memory in GB for conditional `samtools faidx` |
+
+## Outputs
+
+| Name | Type | Description |
+| --- | --- | --- |
+| `bam` | `File` | Aligned, coordinate-sorted BAM or CRAM file |
+| `bai` | `File` | Index file (`.bai` or `.crai`) |
+| `bqsr_table` | `File?` | Optional BQSR recalibration table (when `known_sites` is provided) |
+| `duplicate_metrics_file` | `File?` | Optional duplicate metrics file (when `duplicate_metrics` is `true`) |
+| `qc_metrics_dir` | `Directory?` | Optional QC metrics directory (when `qc_metrics` is `true`) |
+| `built_fasta_fai` | `File?` | Generated FASTA index (`.fai`) when `reference_fasta_fai` was omitted |
+| `built_bwa_index_tar` | `File?` | Generated BWA index tarball when `bwa_index_tar` was omitted |
+
+## WDL 1.1 vs 1.2 Differences
+
+- **WDL 1.1** (`pipelines/1.1/pb-fq2bam/`): Uses explicit `input:` blocks in all `call` statements, `runtime {}` blocks in tasks, and packages optional QC metrics as a compressed `.tar.gz` `File` (`qc_metrics_tar`).
+- **WDL 1.2** (`pipelines/1.2/pb-fq2bam/`): Uses implicit `call` inputs, `requirements {}` + `hints {}` blocks, and outputs optional QC metrics directly as a `Directory?` (`qc_metrics_dir`).
+
+## Usage & Testing
+
+Run with your own inputs:
+
+```bash
+sprocket run pb-fq2bam.wdl inputs.json
+```
+
+Run the HPC GPU test workflow (auto-provisions WILDS test data and tests conditional index generation):
+
+```bash
+sprocket run testrun_hpc.wdl
+```
+
+## License
+
+Distributed under the Apache-2.0 License. See `LICENSE` for details. NVIDIA Clara Parabricks container usage is subject to the NVIDIA Parabricks EULA.

@@ -1,0 +1,25 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openwdl/wdl/8199dd7e3f17322e827225d6e6bc886dac139207/modules/schemas/module.schema.json",
+  "name": "pb-bam2fq",
+  "license": "Apache-2.0",
+  "authors": [
+    "Gary Burnett <gburnett@nvidia.com>",
+    "NVIDIA Clara Parabricks Team"
+  ],
+  "description": "NVIDIA Clara Parabricks WDL 1.2 module for converting BAM/CRAM to FASTQ (pbrun bam2fq)",
+  "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",
+  "homepage": "https://docs.nvidia.com/clara/parabricks/",
+  "entrypoint": "pb-bam2fq.wdl",
+  "readme": "README.md",
+  "tools": [
+    {
+      "name": "clara-parabricks",
+      "version": "4.8.0-1",
+      "license": "LicenseRef-NVIDIA-Parabricks-EULA",
+      "url": "https://docs.nvidia.com/clara/parabricks/v4.8.0/tool-reference/tools/bam2fq.html"
+    }
+  ],
+  "exclude": [
+    "testrun_hpc.wdl"
+  ]
+}

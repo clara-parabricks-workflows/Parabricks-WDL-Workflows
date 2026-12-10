@@ -1,0 +1,42 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openwdl/wdl/8199dd7e3f17322e827225d6e6bc886dac139207/modules/schemas/module.schema.json",
+  "name": "pb-deepvariant-train-prep",
+  "license": "Apache-2.0",
+  "authors": [
+    "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro"
+  ],
+  "description": "WDL 1.2 pipeline for GPU-accelerated DeepVariant training and validation TFRecord dataset preparation using Parabricks make_examples and shuffle",
+  "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",
+  "homepage": "https://docs.nvidia.com/clara/parabricks/",
+  "entrypoint": "pb-deepvariant-train-prep.wdl",
+  "readme": "README.md",
+  "tools": [
+    {
+      "name": "clara-parabricks-deepvariant-train",
+      "version": "4.3.2-1",
+      "license": "LicenseRef-NVIDIA-Parabricks-EULA",
+      "url": "https://docs.nvidia.com/clara/parabricks/v4.8.0/tutorials/deep-variant-training-using-parabricks.html"
+    },
+    {
+      "name": "samtools",
+      "version": "1.19",
+      "license": "MIT",
+      "url": "https://www.htslib.org/"
+    }
+  ],
+  "dependencies": {
+    "samtools-faidx": {
+      "path": "../../../modules/1.2/samtools-faidx"
+    },
+    "pb-make-examples": {
+      "path": "../../../modules/1.2/pb-make-examples"
+    },
+    "pb-shuffle": {
+      "path": "../../../modules/1.2/pb-shuffle"
+    }
+  },
+  "exclude": [
+    "testrun_hpc.wdl"
+  ]
+}

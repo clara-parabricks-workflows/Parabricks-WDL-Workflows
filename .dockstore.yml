@@ -1,0 +1,1911 @@
+version: 1.2
+
+tools:
+  # =============================================================================
+  # MODULES - Individual tool-specific task collections (WDL 1.1 & WDL 1.2)
+  # =============================================================================
+
+  - name: bwameth-index-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/bwameth-index/bwameth-index.wdl
+    readMePath: /modules/1.1/bwameth-index/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.1 module for building bwa-meth bisulfite reference indices packaged as a compressed tarball"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: deepvariant-model-train-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/deepvariant-model-train/deepvariant-model-train.wdl
+    readMePath: /modules/1.1/deepvariant-model-train/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: WDL 1.1 module wrapping DeepVariant GPU model training and evaluation tasks
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-applybqsr-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-applybqsr/pb-applybqsr.wdl
+    readMePath: /modules/1.1/pb-applybqsr/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for applying Base Quality Score Recalibration (pbrun applybqsr)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-bam2fq-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-bam2fq/pb-bam2fq.wdl
+    readMePath: /modules/1.1/pb-bam2fq/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for converting BAM/CRAM to FASTQ (pbrun bam2fq)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-bammetrics-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-bammetrics/pb-bammetrics.wdl
+    readMePath: /modules/1.1/pb-bammetrics/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for accelerated GATK CollectWgsMetrics (pbrun bammetrics)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-bamsort-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-bamsort/pb-bamsort.wdl
+    readMePath: /modules/1.1/pb-bamsort/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for sorting BAM/CRAM files (pbrun bamsort)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-bqsr-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-bqsr/pb-bqsr.wdl
+    readMePath: /modules/1.1/pb-bqsr/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for Base Quality Score Recalibration (pbrun bqsr)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-collectmultiplemetrics-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-collectmultiplemetrics/pb-collectmultiplemetrics.wdl
+    readMePath: /modules/1.1/pb-collectmultiplemetrics/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated GATK CollectMultipleMetrics (pbrun collectmultiplemetrics)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-dbsnp-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-dbsnp/pb-dbsnp.wdl
+    readMePath: /modules/1.1/pb-dbsnp/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for VCF variant annotation with dbSNP (pbrun dbsnp)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepsomatic-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-deepsomatic/pb-deepsomatic.wdl
+    readMePath: /modules/1.1/pb-deepsomatic/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated DeepSomatic somatic variant calling (pbrun deepsomatic)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-deepvariant/pb-deepvariant.wdl
+    readMePath: /modules/1.1/pb-deepvariant/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated DeepVariant germline variant calling (pbrun deepvariant)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-deepvariant-germline/pb-deepvariant-germline.wdl
+    readMePath: /modules/1.1/pb-deepvariant-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated end-to-end germline variant calling (BWA-MEM + DeepVariant) using pbrun deepvariant_germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-fq2bam-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-fq2bam/pb-fq2bam.wdl
+    readMePath: /modules/1.1/pb-fq2bam/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated BWA-MEM alignment, sorting, duplicate marking, and optional BQSR using pbrun fq2bam."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-fq2bam-meth-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-fq2bam-meth/pb-fq2bam-meth.wdl
+    readMePath: /modules/1.1/pb-fq2bam-meth/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated bisulfite sequencing (BS-Seq) alignment using pbrun fq2bam_meth."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-genotypegvcf-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-genotypegvcf/pb-genotypegvcf.wdl
+    readMePath: /modules/1.1/pb-genotypegvcf/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for accelerated GATK GenotypeGVCFs (pbrun genotypegvcf)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-germline/pb-germline.wdl
+    readMePath: /modules/1.1/pb-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated GATK germline variant calling (BWA-MEM + MarkDuplicates + BQSR + HaplotypeCaller) using pbrun germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-giraffe-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-giraffe/pb-giraffe.wdl
+    readMePath: /modules/1.1/pb-giraffe/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated pangenome read alignment using pbrun giraffe."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-haplotypecaller-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-haplotypecaller/pb-haplotypecaller.wdl
+    readMePath: /modules/1.1/pb-haplotypecaller/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated GATK HaplotypeCaller germline variant calling (pbrun haplotypecaller)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-indexgvcf-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-indexgvcf/pb-indexgvcf.wdl
+    readMePath: /modules/1.1/pb-indexgvcf/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for indexing VCF and GVCF files (pbrun indexgvcf)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-make-examples-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-make-examples/pb-make-examples.wdl
+    readMePath: /modules/1.1/pb-make-examples/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.1 module for NVIDIA Clara Parabricks GPU-accelerated DeepVariant training example generation (pbrun make_examples)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-markdup-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-markdup/pb-markdup.wdl
+    readMePath: /modules/1.1/pb-markdup/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for marking duplicate reads (pbrun markdup)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-minimap2-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-minimap2/pb-minimap2.wdl
+    readMePath: /modules/1.1/pb-minimap2/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated long-read alignment using pbrun minimap2."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-mutectcaller-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-mutectcaller/pb-mutectcaller.wdl
+    readMePath: /modules/1.1/pb-mutectcaller/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated GATK Mutect2 somatic variant calling (pbrun mutectcaller)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-ont-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-ont-germline/pb-ont-germline.wdl
+    readMePath: /modules/1.1/pb-ont-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated ONT long-read germline alignment and variant calling (minimap2 + DeepVariant) using pbrun ont_germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pacbio-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-pacbio-germline/pb-pacbio-germline.wdl
+    readMePath: /modules/1.1/pb-pacbio-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated PacBio HiFi long-read germline alignment and variant calling (minimap2 + DeepVariant) using pbrun pacbio_germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pangenome-aware-deepvariant-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-pangenome-aware-deepvariant/pb-pangenome-aware-deepvariant.wdl
+    readMePath: /modules/1.1/pb-pangenome-aware-deepvariant/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated Pangenome-aware DeepVariant germline variant calling using pbrun pangenome_aware_deepvariant."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pangenome-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-pangenome-germline/pb-pangenome-germline.wdl
+    readMePath: /modules/1.1/pb-pangenome-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated end-to-end pangenome germline variant calling (Giraffe + Pangenome-aware DeepVariant) using pbrun pangenome_germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-postpon-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-postpon/pb-postpon.wdl
+    readMePath: /modules/1.1/pb-postpon/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for annotating somatic VCF files with Panel of Normals information (pbrun postpon)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-prepon-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-prepon/pb-prepon.wdl
+    readMePath: /modules/1.1/pb-prepon/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for building a Panel of Normals (.pon) index (pbrun prepon)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-rna-fq2bam-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-rna-fq2bam/pb-rna-fq2bam.wdl
+    readMePath: /modules/1.1/pb-rna-fq2bam/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated RNA-Seq alignment and duplicate marking (pbrun rna_fq2bam)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-shuffle-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-shuffle/pb-shuffle.wdl
+    readMePath: /modules/1.1/pb-shuffle/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.1 module for NVIDIA Clara Parabricks GPU-accelerated DeepVariant training TFRecord shuffling (pbrun shuffle)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-somatic-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-somatic/pb-somatic.wdl
+    readMePath: /modules/1.1/pb-somatic/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated end-to-end somatic variant calling (BWA-MEM + MarkDuplicates + BQSR + Mutect2) using pbrun somatic."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-starfusion-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/pb-starfusion/pb-starfusion.wdl
+    readMePath: /modules/1.1/pb-starfusion/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.1 module for candidate fusion transcript detection (pbrun starfusion)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: samtools-faidx-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/samtools-faidx/samtools-faidx.wdl
+    readMePath: /modules/1.1/samtools-faidx/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: WDL 1.1 module for indexing reference FASTA files using samtools faidx
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: starfusion-build-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.1/starfusion-build/starfusion-build.wdl
+    readMePath: /modules/1.1/starfusion-build/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.1 module for building a CTAT/STAR-Fusion genome library packaged as a compressed tarball"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: bwameth-index-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/bwameth-index/bwameth-index.wdl
+    readMePath: /modules/1.2/bwameth-index/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.2 module for building bwa-meth bisulfite reference indices packaged as a compressed tarball"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: deepvariant-model-train-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/deepvariant-model-train/deepvariant-model-train.wdl
+    readMePath: /modules/1.2/deepvariant-model-train/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: WDL 1.2 module wrapping DeepVariant GPU model training and evaluation tasks
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-applybqsr-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-applybqsr/pb-applybqsr.wdl
+    readMePath: /modules/1.2/pb-applybqsr/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for applying Base Quality Score Recalibration (pbrun applybqsr)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-bam2fq-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-bam2fq/pb-bam2fq.wdl
+    readMePath: /modules/1.2/pb-bam2fq/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for converting BAM/CRAM to FASTQ (pbrun bam2fq)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-bammetrics-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-bammetrics/pb-bammetrics.wdl
+    readMePath: /modules/1.2/pb-bammetrics/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for accelerated GATK CollectWgsMetrics (pbrun bammetrics)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-bamsort-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-bamsort/pb-bamsort.wdl
+    readMePath: /modules/1.2/pb-bamsort/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for sorting BAM/CRAM files (pbrun bamsort)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-bqsr-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-bqsr/pb-bqsr.wdl
+    readMePath: /modules/1.2/pb-bqsr/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for Base Quality Score Recalibration (pbrun bqsr)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-collectmultiplemetrics-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-collectmultiplemetrics/pb-collectmultiplemetrics.wdl
+    readMePath: /modules/1.2/pb-collectmultiplemetrics/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated GATK CollectMultipleMetrics (pbrun collectmultiplemetrics)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-dbsnp-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-dbsnp/pb-dbsnp.wdl
+    readMePath: /modules/1.2/pb-dbsnp/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for VCF variant annotation with dbSNP (pbrun dbsnp)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepsomatic-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-deepsomatic/pb-deepsomatic.wdl
+    readMePath: /modules/1.2/pb-deepsomatic/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated DeepSomatic somatic variant calling (pbrun deepsomatic)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-deepvariant/pb-deepvariant.wdl
+    readMePath: /modules/1.2/pb-deepvariant/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated DeepVariant germline variant calling (pbrun deepvariant)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-deepvariant-germline/pb-deepvariant-germline.wdl
+    readMePath: /modules/1.2/pb-deepvariant-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated end-to-end germline variant calling (BWA-MEM + DeepVariant) using pbrun deepvariant_germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-fq2bam-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-fq2bam/pb-fq2bam.wdl
+    readMePath: /modules/1.2/pb-fq2bam/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated BWA-MEM alignment, sorting, duplicate marking, and optional BQSR using pbrun fq2bam."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-fq2bam-meth-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-fq2bam-meth/pb-fq2bam-meth.wdl
+    readMePath: /modules/1.2/pb-fq2bam-meth/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated bisulfite sequencing (BS-Seq) alignment using pbrun fq2bam_meth."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-genotypegvcf-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-genotypegvcf/pb-genotypegvcf.wdl
+    readMePath: /modules/1.2/pb-genotypegvcf/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for accelerated GATK GenotypeGVCFs (pbrun genotypegvcf)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-germline/pb-germline.wdl
+    readMePath: /modules/1.2/pb-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated GATK germline variant calling (BWA-MEM + MarkDuplicates + BQSR + HaplotypeCaller) using pbrun germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-giraffe-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-giraffe/pb-giraffe.wdl
+    readMePath: /modules/1.2/pb-giraffe/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated pangenome read alignment using pbrun giraffe."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-haplotypecaller-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-haplotypecaller/pb-haplotypecaller.wdl
+    readMePath: /modules/1.2/pb-haplotypecaller/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated GATK HaplotypeCaller germline variant calling (pbrun haplotypecaller)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-indexgvcf-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-indexgvcf/pb-indexgvcf.wdl
+    readMePath: /modules/1.2/pb-indexgvcf/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for indexing VCF and GVCF files (pbrun indexgvcf)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-make-examples-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-make-examples/pb-make-examples.wdl
+    readMePath: /modules/1.2/pb-make-examples/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.2 module for NVIDIA Clara Parabricks GPU-accelerated DeepVariant training example generation (pbrun make_examples)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-markdup-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-markdup/pb-markdup.wdl
+    readMePath: /modules/1.2/pb-markdup/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for marking duplicate reads (pbrun markdup)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-minimap2-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-minimap2/pb-minimap2.wdl
+    readMePath: /modules/1.2/pb-minimap2/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated long-read alignment using pbrun minimap2."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-mutectcaller-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-mutectcaller/pb-mutectcaller.wdl
+    readMePath: /modules/1.2/pb-mutectcaller/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated GATK Mutect2 somatic variant calling (pbrun mutectcaller)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-ont-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-ont-germline/pb-ont-germline.wdl
+    readMePath: /modules/1.2/pb-ont-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated ONT long-read germline alignment and variant calling (minimap2 + DeepVariant) using pbrun ont_germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pacbio-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-pacbio-germline/pb-pacbio-germline.wdl
+    readMePath: /modules/1.2/pb-pacbio-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated PacBio HiFi long-read germline alignment and variant calling (minimap2 + DeepVariant) using pbrun pacbio_germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pangenome-aware-deepvariant-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-pangenome-aware-deepvariant/pb-pangenome-aware-deepvariant.wdl
+    readMePath: /modules/1.2/pb-pangenome-aware-deepvariant/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated Pangenome-aware DeepVariant germline variant calling using pbrun pangenome_aware_deepvariant."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pangenome-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-pangenome-germline/pb-pangenome-germline.wdl
+    readMePath: /modules/1.2/pb-pangenome-germline/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated end-to-end pangenome germline variant calling (Giraffe + Pangenome-aware DeepVariant) using pbrun pangenome_germline."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-postpon-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-postpon/pb-postpon.wdl
+    readMePath: /modules/1.2/pb-postpon/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for annotating somatic VCF files with Panel of Normals information (pbrun postpon)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-prepon-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-prepon/pb-prepon.wdl
+    readMePath: /modules/1.2/pb-prepon/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for building a Panel of Normals (.pon) index (pbrun prepon)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-rna-fq2bam-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-rna-fq2bam/pb-rna-fq2bam.wdl
+    readMePath: /modules/1.2/pb-rna-fq2bam/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated RNA-Seq alignment and duplicate marking (pbrun rna_fq2bam)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-shuffle-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-shuffle/pb-shuffle.wdl
+    readMePath: /modules/1.2/pb-shuffle/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.2 module for NVIDIA Clara Parabricks GPU-accelerated DeepVariant training TFRecord shuffling (pbrun shuffle)"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-somatic-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-somatic/pb-somatic.wdl
+    readMePath: /modules/1.2/pb-somatic/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated end-to-end somatic variant calling (BWA-MEM + MarkDuplicates + BQSR + Mutect2) using pbrun somatic."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-starfusion-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/pb-starfusion/pb-starfusion.wdl
+    readMePath: /modules/1.2/pb-starfusion/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: NVIDIA Clara Parabricks WDL 1.2 module for candidate fusion transcript detection (pbrun starfusion)
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: samtools-faidx-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/samtools-faidx/samtools-faidx.wdl
+    readMePath: /modules/1.2/samtools-faidx/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: WDL 1.2 module for indexing reference FASTA files using samtools faidx
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: starfusion-build-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /modules/1.2/starfusion-build/starfusion-build.wdl
+    readMePath: /modules/1.2/starfusion-build/README.md
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.2 module for building a CTAT/STAR-Fusion genome library directory"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+workflows:
+  # =============================================================================
+  # PIPELINES - End-to-end Parabricks WDL workflows (WDL 1.1 & WDL 1.2)
+  # =============================================================================
+
+  - name: pb-deepvariant-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-deepvariant/pb-deepvariant.wdl
+    readMePath: /pipelines/1.1/pb-deepvariant/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-deepvariant/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated DeepVariant germline variant calling with automatic reference FASTA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-deepvariant-germline/pb-deepvariant-germline.wdl
+    readMePath: /pipelines/1.1/pb-deepvariant-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-deepvariant-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated end-to-end germline variant calling (BWA-MEM + GATK preprocessing + DeepVariant) with automatic FASTA and BWA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-train-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-deepvariant-train/pb-deepvariant-train.wdl
+    readMePath: /pipelines/1.1/pb-deepvariant-train/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-deepvariant-train/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.1 end-to-end DeepVariant training pipeline combining GPU-accelerated Parabricks make_examples and shuffle with DeepVariant model_train and model_eval"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-train-prep-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-deepvariant-train-prep/pb-deepvariant-train-prep.wdl
+    readMePath: /pipelines/1.1/pb-deepvariant-train-prep/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-deepvariant-train-prep/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.1 pipeline for GPU-accelerated DeepVariant training and validation TFRecord dataset preparation using Parabricks make_examples and shuffle"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-fq2bam-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-fq2bam/pb-fq2bam.wdl
+    readMePath: /pipelines/1.1/pb-fq2bam/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-fq2bam/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated BWA-MEM alignment, sorting, duplicate marking, and optional BQSR with automatic FASTA and BWA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-fq2bam-meth-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-fq2bam-meth/pb-fq2bam-meth.wdl
+    readMePath: /pipelines/1.1/pb-fq2bam-meth/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-fq2bam-meth/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated bisulfite sequencing (BS-Seq) alignment using pbrun fq2bam_meth with automatic FASTA and bwa-meth index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-germline/pb-germline.wdl
+    readMePath: /pipelines/1.1/pb-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated GATK germline variant calling (BWA-MEM + MarkDuplicates + BQSR + HaplotypeCaller) with automatic FASTA and BWA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-haplotypecaller-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-haplotypecaller/pb-haplotypecaller.wdl
+    readMePath: /pipelines/1.1/pb-haplotypecaller/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-haplotypecaller/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated GATK HaplotypeCaller germline variant calling with automatic reference FASTA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-minimap2-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-minimap2/pb-minimap2.wdl
+    readMePath: /pipelines/1.1/pb-minimap2/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-minimap2/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated long-read alignment with minimap2 and conditional reference FASTA indexing"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-mutectcaller-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-mutectcaller/pb-mutectcaller.wdl
+    readMePath: /pipelines/1.1/pb-mutectcaller/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-mutectcaller/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated somatic variant calling with MutectCaller and conditional reference FASTA indexing"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-ont-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-ont-germline/pb-ont-germline.wdl
+    readMePath: /pipelines/1.1/pb-ont-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-ont-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated ONT long-read germline alignment and variant calling (minimap2 + DeepVariant) with conditional reference FASTA indexing."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pacbio-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-pacbio-germline/pb-pacbio-germline.wdl
+    readMePath: /pipelines/1.1/pb-pacbio-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-pacbio-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated PacBio HiFi long-read germline alignment and variant calling (minimap2 + DeepVariant) with conditional reference FASTA indexing."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pangenome-germline-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-pangenome-germline/pb-pangenome-germline.wdl
+    readMePath: /pipelines/1.1/pb-pangenome-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-pangenome-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated end-to-end pangenome germline variant calling (Giraffe + Pangenome-aware DeepVariant) with conditional reference FASTA indexing."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-rna-fq2bam-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-rna-fq2bam/pb-rna-fq2bam.wdl
+    readMePath: /pipelines/1.1/pb-rna-fq2bam/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-rna-fq2bam/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated RNA-Seq alignment using rna_fq2bam with conditional FASTA and STAR genome indexing"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-somatic-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-somatic/pb-somatic.wdl
+    readMePath: /pipelines/1.1/pb-somatic/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-somatic/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated end-to-end somatic variant calling (BWA-MEM + MarkDuplicates + BQSR + Mutect2) with automatic FASTA and BWA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-starfusion-wdl1_1
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.1/pb-starfusion/pb-starfusion.wdl
+    readMePath: /pipelines/1.1/pb-starfusion/README.md
+    testParameterFiles:
+      - /pipelines/1.1/pb-starfusion/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated RNA-Seq alignment and STAR-Fusion candidate fusion detection with conditional index and CTAT genome library building"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-deepvariant/pb-deepvariant.wdl
+    readMePath: /pipelines/1.2/pb-deepvariant/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-deepvariant/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated DeepVariant germline variant calling with automatic reference FASTA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-deepvariant-germline/pb-deepvariant-germline.wdl
+    readMePath: /pipelines/1.2/pb-deepvariant-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-deepvariant-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated end-to-end germline variant calling (BWA-MEM + GATK preprocessing + DeepVariant) with automatic FASTA and BWA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-train-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-deepvariant-train/pb-deepvariant-train.wdl
+    readMePath: /pipelines/1.2/pb-deepvariant-train/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-deepvariant-train/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.2 end-to-end DeepVariant training pipeline combining GPU-accelerated Parabricks make_examples and shuffle with DeepVariant model_train and model_eval"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-deepvariant-train-prep-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-deepvariant-train-prep/pb-deepvariant-train-prep.wdl
+    readMePath: /pipelines/1.2/pb-deepvariant-train-prep/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-deepvariant-train-prep/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "WDL 1.2 pipeline for GPU-accelerated DeepVariant training and validation TFRecord dataset preparation using Parabricks make_examples and shuffle"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-fq2bam-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-fq2bam/pb-fq2bam.wdl
+    readMePath: /pipelines/1.2/pb-fq2bam/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-fq2bam/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated BWA-MEM alignment, sorting, duplicate marking, and optional BQSR with automatic FASTA and BWA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-fq2bam-meth-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-fq2bam-meth/pb-fq2bam-meth.wdl
+    readMePath: /pipelines/1.2/pb-fq2bam-meth/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-fq2bam-meth/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated bisulfite sequencing (BS-Seq) alignment using pbrun fq2bam_meth with automatic FASTA and bwa-meth index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-germline/pb-germline.wdl
+    readMePath: /pipelines/1.2/pb-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated GATK germline variant calling (BWA-MEM + MarkDuplicates + BQSR + HaplotypeCaller) with automatic FASTA and BWA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-haplotypecaller-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-haplotypecaller/pb-haplotypecaller.wdl
+    readMePath: /pipelines/1.2/pb-haplotypecaller/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-haplotypecaller/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated GATK HaplotypeCaller germline variant calling with automatic reference FASTA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-minimap2-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-minimap2/pb-minimap2.wdl
+    readMePath: /pipelines/1.2/pb-minimap2/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-minimap2/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated long-read alignment with minimap2 and conditional reference FASTA indexing"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-mutectcaller-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-mutectcaller/pb-mutectcaller.wdl
+    readMePath: /pipelines/1.2/pb-mutectcaller/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-mutectcaller/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated somatic variant calling with MutectCaller and conditional reference FASTA indexing"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-ont-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-ont-germline/pb-ont-germline.wdl
+    readMePath: /pipelines/1.2/pb-ont-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-ont-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated ONT long-read germline alignment and variant calling (minimap2 + DeepVariant) with conditional reference FASTA indexing."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pacbio-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-pacbio-germline/pb-pacbio-germline.wdl
+    readMePath: /pipelines/1.2/pb-pacbio-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-pacbio-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated PacBio HiFi long-read germline alignment and variant calling (minimap2 + DeepVariant) with conditional reference FASTA indexing."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-pangenome-germline-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-pangenome-germline/pb-pangenome-germline.wdl
+    readMePath: /pipelines/1.2/pb-pangenome-germline/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-pangenome-germline/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated end-to-end pangenome germline variant calling (Giraffe + Pangenome-aware DeepVariant) with conditional reference FASTA indexing."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-rna-fq2bam-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-rna-fq2bam/pb-rna-fq2bam.wdl
+    readMePath: /pipelines/1.2/pb-rna-fq2bam/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-rna-fq2bam/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated RNA-Seq alignment using rna_fq2bam with conditional FASTA and STAR genome indexing"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-somatic-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-somatic/pb-somatic.wdl
+    readMePath: /pipelines/1.2/pb-somatic/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-somatic/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated end-to-end somatic variant calling (BWA-MEM + MarkDuplicates + BQSR + Mutect2) with automatic FASTA and BWA index generation."
+    enableAutoDois: true
+    filters:
+      branches:
+        - main
+
+  - name: pb-starfusion-wdl1_2
+    subclass: WDL
+    primaryDescriptorPath: /pipelines/1.2/pb-starfusion/pb-starfusion.wdl
+    readMePath: /pipelines/1.2/pb-starfusion/README.md
+    testParameterFiles:
+      - /pipelines/1.2/pb-starfusion/inputs.json
+    authors:
+      - name: Gary Burnett
+        email: gburnett@nvidia.com
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+      - name: Angel Pizarro
+        role: Maintainer
+        affiliation: NVIDIA Corporation
+    topic: "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated RNA-Seq alignment and STAR-Fusion candidate fusion detection with conditional index and CTAT genome library building"
+    enableAutoDois: true
+    filters:
+      branches:
+        - main

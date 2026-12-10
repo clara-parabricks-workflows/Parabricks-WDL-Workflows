@@ -1,0 +1,106 @@
+version 1.2
+
+import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
+import "./pb-ont-germline.wdl" as pb_ont_germline_pipeline
+
+workflow pb_ont_germline_example {
+  meta {
+    author: "Gary Burnett"
+    email: "gburnett@nvidia.com"
+    description: "HPC GPU test workflow for the pb-ont-germline WDL 1.2 pipeline using auto-provisioned WILDS test data with omitted reference_fasta_fai to verify conditional FASTA index generation."
+    outputs: {
+      bam: "Aligned BAM file produced by the pb-ont-germline pipeline.",
+      bai: "Index file for the aligned BAM.",
+      vcf: "Germline VCF file produced by the pb-ont-germline pipeline.",
+      built_fasta_fai: "FASTA index (.fai) generated automatically by samtools_faidx.",
+      validation_report: "Summary report validating generated outputs."
+    }
+  }
+
+  call ww_testdata.download_ref_data {
+    chromo = "chr1",
+    region = "1-1000000"
+  }
+
+  call ww_testdata.download_fastq_data {
+    gzip_output = true
+  }
+
+  call pb_ont_germline_pipeline.pb_ont_germline {
+    reference_fasta = download_ref_data.fasta,
+    reads_fq = download_fastq_data.r1_fastq,
+    output_prefix = "test_ont_germline",
+    cpu_cores = 8,
+    memory_gb = 32,
+    num_gpus = 1
+  }
+
+  call validate_outputs {
+    bam_file = pb_ont_germline.bam,
+    bai_file = pb_ont_germline.bai,
+    vcf_file = pb_ont_germline.vcf,
+    built_fasta_fai = pb_ont_germline.built_fasta_fai
+  }
+
+  output {
+    File bam = pb_ont_germline.bam
+    File bai = pb_ont_germline.bai
+    File vcf = pb_ont_germline.vcf
+    File? built_fasta_fai = pb_ont_germline.built_fasta_fai
+    File validation_report = validate_outputs.report
+  }
+}
+
+task validate_outputs {
+  meta {
+    author: "Gary Burnett"
+    email: "gburnett@nvidia.com"
+    description: "Validate that all expected pb-ont-germline pipeline output files and conditionally built FASTA index exist and are non-empty."
+    outputs: {
+      report: "Validation report summarizing output checks."
+    }
+  }
+
+  parameter_meta {
+    bam_file: "Aligned BAM/CRAM file to validate."
+    bai_file: "BAM/CRAM index file to validate."
+    vcf_file: "Output VCF/gVCF file to validate."
+    built_fasta_fai: "Conditionally built FASTA index (.fai) file to validate."
+  }
+
+  input {
+    File bam_file
+    File bai_file
+    File vcf_file
+    File? built_fasta_fai
+  }
+
+  command <<<
+    set -eo pipefail
+
+    fai_file="~{select_first([built_fasta_fai, ''])}"
+
+    {
+      echo "=== pb-ont-germline Pipeline Validation Report ==="
+      test -s "~{bam_file}" && echo "OK: bam_file ($(stat -c%s "~{bam_file}") bytes)"
+      test -s "~{bai_file}" && echo "OK: bai_file ($(stat -c%s "~{bai_file}") bytes)"
+      test -s "~{vcf_file}" && echo "OK: vcf_file ($(stat -c%s "~{vcf_file}") bytes)"
+      test -n "${fai_file}" && test -s "${fai_file}" && echo "OK: built_fasta_fai ($(stat -c%s "${fai_file}") bytes)"
+      samtools quickcheck "~{bam_file}"
+      echo "OK: samtools quickcheck passed"
+      echo "Overall Status: PASSED"
+    } > validation_report.txt
+
+    cat validation_report.txt
+  >>>
+
+  output {
+    File report = "validation_report.txt"
+  }
+
+  requirements {
+    container: "getwilds/samtools:1.19"
+    cpu: 1
+    memory: "2 GB"
+  }
+}

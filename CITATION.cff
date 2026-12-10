@@ -1,0 +1,22 @@
+cff-version: 1.2.0
+title: "NVIDIA Clara Parabricks WDL Workflows"
+message: "If you use these workflows or modules, please cite this repository."
+type: software
+license: Apache-2.0
+repository-code: "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows"
+url: "https://docs.nvidia.com/clara/parabricks/"
+authors:
+  - family-names: Burnett
+    given-names: Gary
+    email: gburnett@nvidia.com
+    affiliation: "NVIDIA Corporation"
+  - family-names: Pizarro
+    given-names: Angel
+    affiliation: "NVIDIA Corporation"
+keywords:
+  - genomics
+  - bioinformatics
+  - WDL
+  - Parabricks
+  - GPU
+  - NVIDIA

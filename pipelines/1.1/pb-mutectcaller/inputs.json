@@ -1,0 +1,16 @@
+{
+  "pb_mutectcaller.reference_fasta": "/path/to/reference/Homo_sapiens_assembly38.fasta",
+  "pb_mutectcaller.reference_fasta_fai": "/path/to/reference/Homo_sapiens_assembly38.fasta.fai",
+  "pb_mutectcaller.tumor_bam": "/path/to/samples/tumor.bam",
+  "pb_mutectcaller.tumor_bai": "/path/to/samples/tumor.bam.bai",
+  "pb_mutectcaller.tumor_name": "TUMOR_SAMPLE",
+  "pb_mutectcaller.normal_bam": "/path/to/samples/normal.bam",
+  "pb_mutectcaller.normal_bai": "/path/to/samples/normal.bam.bai",
+  "pb_mutectcaller.normal_name": "NORMAL_SAMPLE",
+  "pb_mutectcaller.output_prefix": "somatic_calls",
+  "pb_mutectcaller.cpu_cores": 8,
+  "pb_mutectcaller.memory_gb": 32,
+  "pb_mutectcaller.num_gpus": 1,
+  "pb_mutectcaller.gpu_enabled": true,
+  "pb_mutectcaller.docker_image": "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1"
+}

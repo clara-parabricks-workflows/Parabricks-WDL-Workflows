@@ -1,0 +1,14 @@
+{
+  "pb_haplotypecaller.in_bam": "/path/to/sample.bam",
+  "pb_haplotypecaller.in_bai": "/path/to/sample.bam.bai",
+  "pb_haplotypecaller.reference_fasta": "/path/to/reference.fa",
+  "pb_haplotypecaller.output_prefix": "sample_haplotypecaller",
+  "pb_haplotypecaller.gvcf": false,
+  "pb_haplotypecaller.cpu_cores": 8,
+  "pb_haplotypecaller.memory_gb": 32,
+  "pb_haplotypecaller.num_gpus": 1,
+  "pb_haplotypecaller.gpu_enabled": true,
+  "pb_haplotypecaller.docker_image": "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1",
+  "pb_haplotypecaller.faidx_cpu_cores": 2,
+  "pb_haplotypecaller.faidx_memory_gb": 4
+}
