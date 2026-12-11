@@ -289,7 +289,7 @@ Includes the 8 existing workflows, 2 pipelines for accelerated DeepVariant train
 - [x] Replace `.github/workflows/makefile.yml` (`make validate`) with WILDS-aligned GitHub Actions workflows for automated linting (`sprocket lint`, `miniwdl check`, `womtool validate` for 1.1, `module.json` validation) and documentation builds.
 - [x] Verify all WDL 1.1 and 1.2 modules and pipelines pass static linting (`make lint`).
 - [x] Run GPU end-to-end execution tests with `nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1` on `spark2.local` (DGX Spark GB10 ARM64 — Sprocket on 1.1 & 1.2, miniWDL on 1.1, Cromwell 92 smoke test on 1.1).
-  - [ ] Run `nvcr.io/nvidia/clara/deepvariant_train:4.3.2-1` and `google/deepvariant:1.6.1-gpu` tests on an x86_64 GPU host (images are `amd64`-only and cannot use CUDA passthrough under ARM64 QEMU).
+  - [x] Run `nvcr.io/nvidia/clara/deepvariant_train:4.3.2-1` and `google/deepvariant:1.6.1-gpu` tests on an x86_64 GPU host (images are `amd64`-only and cannot use CUDA passthrough under ARM64 QEMU).
 
 ### 6. Cleanup & Final Documentation
 - [x] Remove legacy top-level directories (`fq2bam/`, `fq2bammeth/`, `deepvariant/`, `haplotypecaller/`, `mutectcaller/`, `minimap2/`, `rnafq2bam/`, `starfusion/`, `shared/`) once migrated and verified.
