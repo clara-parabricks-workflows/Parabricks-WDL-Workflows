@@ -5,8 +5,11 @@ import "./pb-collectmultiplemetrics.wdl" as pb_collectmultiplemetrics
 
 workflow collectmultiplemetrics_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks collectmultiplemetrics using WILDS test data"
     outputs: {
       qc_metrics_dir: "Directory containing generated QC metrics",
@@ -45,8 +48,11 @@ workflow collectmultiplemetrics_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the pb-collectmultiplemetrics output directory exists and contains QC metric files"
     outputs: {
       report: "Validation report summarizing pb-collectmultiplemetrics output checks"

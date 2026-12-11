@@ -5,8 +5,11 @@ import "./pb-pangenome-germline.wdl" as pb_pangenome_germline_pipeline
 
 workflow pb_pangenome_germline_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "HPC GPU test workflow for the pb-pangenome-germline WDL 1.2 pipeline with omitted reference_fasta_fai to verify conditional FASTA index generation."
     outputs: {
       bam: "Aligned BAM file produced by the pb-pangenome-germline pipeline.",
@@ -71,8 +74,11 @@ workflow pb_pangenome_germline_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validate that all expected pb-pangenome-germline pipeline output files and conditionally built FASTA index exist and are non-empty."
     outputs: {
       report: "Validation report summarizing output checks."

@@ -5,8 +5,11 @@ import "./pb-bamsort.wdl" as pb_bamsort
 
 workflow bamsort_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks bamsort using WILDS test data"
     outputs: {
       sorted_bam: "Coordinate-sorted output BAM file",
@@ -52,8 +55,11 @@ workflow bamsort_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the Parabricks bamsort output BAM and optional index are valid"
     outputs: {
       report: "Validation report summarizing pb-bamsort output checks"

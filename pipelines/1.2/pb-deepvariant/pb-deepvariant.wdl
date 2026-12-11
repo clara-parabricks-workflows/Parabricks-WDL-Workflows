@@ -9,8 +9,11 @@ import "../../../modules/1.2/samtools-faidx/samtools-faidx.wdl" as samtools_faid
 
 workflow pb_deepvariant {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "End-to-end NVIDIA Clara Parabricks DeepVariant germline variant calling pipeline (WDL 1.2) that conditionally builds a missing reference FASTA index (.fai) before running GPU-accelerated DeepVariant."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.2/pb-deepvariant/pb-deepvariant.wdl"
     outputs: {

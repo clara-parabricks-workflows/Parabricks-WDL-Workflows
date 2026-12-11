@@ -2,8 +2,11 @@ version 1.2
 
 task collectmultiplemetrics {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Collects alignment, insert size, quality score, GC bias, and sequencing artifact metrics using NVIDIA Clara Parabricks collectmultiplemetrics"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-collectmultiplemetrics/pb-collectmultiplemetrics.wdl"
     outputs: {

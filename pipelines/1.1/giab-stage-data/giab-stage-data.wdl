@@ -8,8 +8,10 @@ import "../../../modules/1.1/samtools-faidx/samtools-faidx.wdl" as samtools_faid
 
 workflow giab_stage_data {
   meta {
-    author: "Angel Pizarro"
-    email: "apizarro@nvidia.com"
+    authors: [
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Stages Genome in a Bottle (GIAB) GRCh38 reference FASTA and HG001 (germline) / HG008 (somatic tumor-normal) paired-end FASTQ files from the public AWS S3 giab bucket to local disk, conditionally building samtools FASTA (.fai) and BWA index files if pre-built indices are not supplied."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.1/giab-stage-data/giab-stage-data.wdl"
     outputs: {

@@ -5,8 +5,11 @@ import "./pb-somatic.wdl" as pb_somatic_pipeline
 
 workflow pb_somatic_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "HPC GPU test workflow for the pb-somatic WDL 1.1 pipeline using auto-provisioned WILDS test data with omitted index inputs to verify conditional index generation."
     outputs: {
       tumor_bam: "Aligned tumor BAM file produced by the pb-somatic pipeline.",

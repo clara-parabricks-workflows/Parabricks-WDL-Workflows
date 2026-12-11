@@ -10,8 +10,11 @@ import "../../../modules/1.1/samtools-faidx/samtools-faidx.wdl" as samtools_faid
 
 workflow pb_germline {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "End-to-end NVIDIA Clara Parabricks germline pipeline (WDL 1.1) that conditionally builds missing reference FASTA (.fai) and BWA index files before running GPU-accelerated BWA-MEM alignment, duplicate marking, optional BQSR, and GATK HaplotypeCaller germline variant calling."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.1/pb-germline/pb-germline.wdl"
     outputs: {

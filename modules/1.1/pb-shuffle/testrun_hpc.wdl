@@ -7,8 +7,10 @@ import "./pb-shuffle.wdl" as pb_shuffle
 
 workflow shuffle_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow that generates labeled TFRecords with pb-make-examples, shuffles them with pbrun shuffle, and validates the shuffled shards and dataset_config.pbtxt"
     outputs: {
       shuffled_tfrecords: "Globally shuffled TFRecord shards from pbrun shuffle",

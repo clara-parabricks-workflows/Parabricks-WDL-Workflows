@@ -36,6 +36,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
   - `pb-fq2bam-meth`: added `bwameth_index_files` (`1.1` & `1.2`) and `bwameth_index_dir` (`1.2`) via zero-copy symlinks alongside `bwameth_index_tar`.
   - `pb-rna-fq2bam`: added `star_index_files` (`1.1` & `1.2`) via zero-copy symlinks with precedence `genome_lib_dir` > `star_index_files` > `star_index_tar`, and exposed optional `built_fasta_fai` and `built_star_index_tar` workflow outputs.
   - `pb-starfusion`: added `star_index_files` (`1.1` & `1.2`) and `starfusion_genome_lib_tar` / `genome_lib_tar` (`1.2`), and exposed optional `built_fasta_fai`, `built_star_index_tar`, and `built_starfusion_genome_lib_{tar,dir}` workflow outputs.
+- Replaced `author` and `email` keys in `meta` blocks with `authors` arrays (sourced from each directory's `module.json`) across all 210 WDL files in `modules/{1.1,1.2}/` and `pipelines/{1.1,1.2}/`.
 - Rewrote `Makefile` with parameterized `VERSION`, `TYPE`, `NAME`, and `TARGET` targets for linting, execution (`sprocket`, `miniwdl`, `cromwell`), and documentation preview.
 - Updated `README.md` (including `Running Genome-in-a-Bottle tests on germline and somatic pipelines` and `giab-stage-data` in the pipeline catalog), per-pipeline READMEs (`pipelines/{1.1,1.2}/{giab-stage-data,pb-germline,pb-somatic}/README.md`), `CONTRIBUTING.md`, and `.gitignore`.
 

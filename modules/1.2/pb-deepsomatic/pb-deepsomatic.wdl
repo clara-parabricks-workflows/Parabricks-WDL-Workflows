@@ -2,8 +2,11 @@ version 1.2
 
 task deepsomatic {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Calls somatic SNVs and indels from tumor (and optional matched normal) aligned reads using NVIDIA Clara Parabricks GPU-accelerated DeepSomatic"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-deepsomatic/pb-deepsomatic.wdl"
     outputs: {

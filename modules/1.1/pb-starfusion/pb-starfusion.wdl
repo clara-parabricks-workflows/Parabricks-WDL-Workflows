@@ -2,8 +2,11 @@ version 1.1
 
 task starfusion {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Identifies candidate fusion transcripts from RNA-Seq chimeric junctions using NVIDIA Clara Parabricks starfusion"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/pb-starfusion/pb-starfusion.wdl"
     outputs: {

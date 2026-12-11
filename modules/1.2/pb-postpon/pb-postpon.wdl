@@ -2,8 +2,11 @@ version 1.2
 
 task postpon {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Annotates somatic variants in a VCF file with Panel of Normals (PON) INFO annotations using NVIDIA Clara Parabricks postpon"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-postpon/pb-postpon.wdl"
     outputs: {

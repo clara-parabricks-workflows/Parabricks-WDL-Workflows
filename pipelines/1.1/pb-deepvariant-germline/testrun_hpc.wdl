@@ -5,8 +5,11 @@ import "./pb-deepvariant-germline.wdl" as pb_deepvariant_germline_pipeline
 
 workflow pb_deepvariant_germline_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "HPC GPU test workflow for the pb-deepvariant-germline WDL 1.1 pipeline using auto-provisioned WILDS test data with omitted index inputs to verify conditional index generation."
     outputs: {
       bam: "Aligned BAM file produced by the pb-deepvariant-germline pipeline.",

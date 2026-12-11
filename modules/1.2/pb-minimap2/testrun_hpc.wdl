@@ -5,8 +5,10 @@ import "./pb-minimap2.wdl" as pb_minimap2
 
 workflow pb_minimap2_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow for the pb-minimap2 WDL 1.2 module using auto-provisioned WILDS test data."
     outputs: {
       bam: "Aligned BAM file produced by pb-minimap2.",

@@ -5,8 +5,10 @@ version 1.1
 
 task fq2bam_meth {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Aligns bisulfite-sequencing (BS-Seq) FASTQ reads to a bwa-meth indexed reference genome, sorts alignments, marks duplicates, and optionally outputs methylation metrics or BQSR reports using NVIDIA Clara Parabricks fq2bam_meth."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/pb-fq2bam-meth/pb-fq2bam-meth.wdl"
     outputs: {

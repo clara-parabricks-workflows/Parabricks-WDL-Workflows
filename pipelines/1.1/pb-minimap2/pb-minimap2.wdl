@@ -5,8 +5,11 @@ import "../../../modules/1.1/samtools-faidx/samtools-faidx.wdl" as samtools_faid
 
 workflow pb_minimap2 {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "End-to-end long-read alignment pipeline using NVIDIA Clara Parabricks GPU-accelerated minimap2 with optional automatic reference FASTA indexing via samtools faidx and optional pre-built minimap2 index support"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.1/pb-minimap2/pb-minimap2.wdl"
     outputs: {

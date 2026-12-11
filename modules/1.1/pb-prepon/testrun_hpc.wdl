@@ -5,8 +5,11 @@ import "./pb-prepon.wdl" as pb_prepon
 
 workflow prepon_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks prepon Panel of Normals indexing using WILDS test data"
     outputs: {
       pon_vcf_out: "Panel of Normals bgzipped VCF staged alongside the index",
@@ -45,8 +48,11 @@ workflow prepon_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the Parabricks prepon output VCF and .pon index exist and are non-empty"
     outputs: {
       report: "Validation report summarizing pb-prepon output checks"

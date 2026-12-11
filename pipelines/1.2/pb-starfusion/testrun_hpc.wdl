@@ -4,8 +4,11 @@ import "./pb-starfusion.wdl" as pb_starfusion_wf
 
 workflow pb_starfusion_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "HPC GPU test workflow demonstrating the pb-starfusion WDL 1.2 pipeline using nf-core minigenome test data"
     outputs: {
       bam: "Aligned RNA-Seq BAM file produced by the pb-starfusion pipeline",
@@ -54,8 +57,11 @@ workflow pb_starfusion_example {
 
 task download_test_data {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Downloads nf-core STAR-Fusion minigenome reference assets and test RNA-Seq FASTQ reads"
     outputs: {
       reference_fasta: "Mini human reference genome FASTA file",
@@ -106,8 +112,11 @@ task download_test_data {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that pb-starfusion pipeline BAM, BAI, and STAR-Fusion output directory exist and contain files"
     outputs: {
       report: "Validation report summarizing pb-starfusion pipeline output checks"

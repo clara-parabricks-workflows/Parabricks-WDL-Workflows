@@ -9,8 +9,10 @@ import "../../../modules/1.2/samtools-faidx/samtools-faidx.wdl" as samtools_faid
 
 workflow pb_deepvariant_train_prep {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Prepares globally shuffled training and validation TFRecord datasets and pbtxt configurations for DeepVariant model training using GPU-accelerated Parabricks make_examples and shuffle"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.2/pb-deepvariant-train-prep/pb-deepvariant-train-prep.wdl"
     outputs: {

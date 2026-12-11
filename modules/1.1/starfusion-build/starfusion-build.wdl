@@ -2,8 +2,10 @@ version 1.1
 
 task starfusion_build {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Builds a CTAT/STAR-Fusion genome library using prep_genome_lib.pl and packages it into a compressed tarball"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/starfusion-build/starfusion-build.wdl"
     outputs: {

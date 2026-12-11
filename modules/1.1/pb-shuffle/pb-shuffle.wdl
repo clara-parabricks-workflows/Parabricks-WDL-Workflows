@@ -7,8 +7,10 @@ version 1.1
 
 task shuffle {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Runs NVIDIA Parabricks GPU-accelerated shuffle to globally shuffle labeled TFRecord shards and generate a DeepVariant dataset configuration pbtxt file"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/pb-shuffle/pb-shuffle.wdl"
     outputs: {

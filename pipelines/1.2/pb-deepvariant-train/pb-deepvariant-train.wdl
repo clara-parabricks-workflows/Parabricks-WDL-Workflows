@@ -10,8 +10,10 @@ import "../../../modules/1.2/samtools-faidx/samtools-faidx.wdl" as samtools_faid
 
 workflow pb_deepvariant_train {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "End-to-end DeepVariant training pipeline combining GPU-accelerated Parabricks make_examples and shuffle with DeepVariant 1.6+ custom training and optional standalone evaluation"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.2/pb-deepvariant-train/pb-deepvariant-train.wdl"
     outputs: {

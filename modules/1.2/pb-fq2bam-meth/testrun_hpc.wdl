@@ -5,8 +5,10 @@ import "./pb-fq2bam-meth.wdl" as pb_fq2bam_meth
 
 workflow pb_fq2bam_meth_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow for the pb-fq2bam-meth WDL 1.2 module using auto-provisioned WILDS test data."
     outputs: {
       bam: "Aligned methylation-aware BAM file produced by pb-fq2bam-meth.",

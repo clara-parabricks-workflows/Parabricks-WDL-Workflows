@@ -2,8 +2,10 @@ version 1.1
 
 task bwameth_index {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Builds bwa-meth bisulfite reference index files from a reference FASTA and packages them into a compressed tarball"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/bwameth-index/bwameth-index.wdl"
     outputs: {

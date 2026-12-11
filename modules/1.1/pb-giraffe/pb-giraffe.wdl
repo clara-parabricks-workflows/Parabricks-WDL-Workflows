@@ -5,8 +5,10 @@ version 1.1
 
 task giraffe {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Aligns short-read FASTQ or single-end CRAM inputs to a pangenome graph using NVIDIA Clara Parabricks GPU-accelerated VG Giraffe (v4.8.0) with BAM/CRAM output and supplementary alignment support."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/pb-giraffe/pb-giraffe.wdl"
     outputs: {

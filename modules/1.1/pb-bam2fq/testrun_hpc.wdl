@@ -5,8 +5,11 @@ import "./pb-bam2fq.wdl" as pb_bam2fq
 
 workflow bam2fq_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks bam2fq using WILDS test data"
     outputs: {
       out_fastq_1: "Converted forward (R1) gzipped FASTQ file",
@@ -45,8 +48,11 @@ workflow bam2fq_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the Parabricks bam2fq FASTQ output files exist, are non-empty, and are valid gzip archives"
     outputs: {
       report: "Validation report summarizing pb-bam2fq output checks"

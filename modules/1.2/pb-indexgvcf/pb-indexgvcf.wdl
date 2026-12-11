@@ -2,8 +2,11 @@ version 1.2
 
 task indexgvcf {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Creates a .tbi or .idx index file for a VCF or GVCF file using NVIDIA Clara Parabricks indexgvcf"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-indexgvcf/pb-indexgvcf.wdl"
     outputs: {

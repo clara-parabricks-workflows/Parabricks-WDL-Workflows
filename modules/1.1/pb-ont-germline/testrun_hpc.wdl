@@ -5,8 +5,10 @@ import "./pb-ont-germline.wdl" as pb_ont_germline
 
 workflow pb_ont_germline_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow for the pb-ont-germline WDL 1.1 module using auto-provisioned WILDS test data."
     outputs: {
       bam: "Aligned BAM file produced by pb-ont-germline.",
@@ -55,8 +57,10 @@ workflow pb_ont_germline_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Validate that all expected pb-ont-germline output files exist and are non-empty."
     outputs: {
       report: "Validation report summarizing output checks."

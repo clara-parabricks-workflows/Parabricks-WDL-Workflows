@@ -2,8 +2,11 @@ version 1.1
 
 task bamsort {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Sorts a BAM or CRAM file by coordinate, queryname, or templatecoordinate order using NVIDIA Clara Parabricks bamsort"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/pb-bamsort/pb-bamsort.wdl"
     outputs: {

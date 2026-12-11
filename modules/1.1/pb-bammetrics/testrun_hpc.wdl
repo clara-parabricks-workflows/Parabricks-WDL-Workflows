@@ -5,8 +5,11 @@ import "./pb-bammetrics.wdl" as pb_bammetrics
 
 workflow bammetrics_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks bammetrics using WILDS test data"
     outputs: {
       metrics_file: "Generated whole-genome coverage and quality metrics report",
@@ -48,8 +51,11 @@ workflow bammetrics_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the pb-bammetrics output file exists and contains expected WGS metrics columns"
     outputs: {
       report: "Validation report summarizing pb-bammetrics output checks"

@@ -6,8 +6,11 @@ import "./pb-markdup.wdl" as pb_markdup
 
 workflow markdup_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks markdup using WILDS test data"
     outputs: {
       marked_bam: "Duplicate-marked output BAM file",
@@ -63,8 +66,11 @@ workflow markdup_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the Parabricks markdup output BAM, index, and duplicate metrics file exist and are valid"
     outputs: {
       report: "Validation report summarizing pb-markdup output checks"

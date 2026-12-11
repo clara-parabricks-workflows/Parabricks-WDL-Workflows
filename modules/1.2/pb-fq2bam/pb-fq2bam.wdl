@@ -5,8 +5,10 @@ version 1.2
 
 task fq2bam {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Aligns FASTQ reads to a reference genome, sorts alignments, marks duplicates, and optionally performs BQSR using NVIDIA Clara Parabricks fq2bam."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-fq2bam/pb-fq2bam.wdl"
     outputs: {

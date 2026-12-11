@@ -2,8 +2,10 @@ version 1.2
 
 task samtools_faidx {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Creates a FASTA index (.fai) file from a reference FASTA using samtools faidx"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/samtools-faidx/samtools-faidx.wdl"
     outputs: {

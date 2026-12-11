@@ -2,8 +2,11 @@ version 1.2
 
 task prepon {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Builds a Parabricks Panel of Normals (.pon) binary index for a bgzipped PON VCF file using NVIDIA Clara Parabricks prepon"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-prepon/pb-prepon.wdl"
     outputs: {

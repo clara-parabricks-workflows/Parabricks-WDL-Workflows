@@ -5,8 +5,11 @@ import "./pb-genotypegvcf.wdl" as pb_genotypegvcf
 
 workflow genotypegvcf_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks genotypegvcf using WILDS test data"
     outputs: {
       vcf: "Genotyped VCF file produced from the test GVCF",
@@ -47,8 +50,11 @@ workflow genotypegvcf_example {
 
 task create_test_gvcf {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Creates a minimal valid bgzipped and tabix-indexed GVCF aligned to the test reference FASTA"
     outputs: {
       gvcf: "Minimal bgzipped test GVCF file",
@@ -131,8 +137,11 @@ EOF
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the pb-genotypegvcf output VCF exists, is non-empty, and has a valid VCF header"
     outputs: {
       report: "Validation report summarizing pb-genotypegvcf output checks"

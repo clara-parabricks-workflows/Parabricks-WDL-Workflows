@@ -2,8 +2,10 @@ version 1.2
 
 task model_train {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Trains or fine-tunes a DeepVariant model on shuffled TFRecord examples using the DeepVariant 1.6+ custom training loop and outputs the trained model directory"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/deepvariant-model-train/deepvariant-model-train.wdl"
     outputs: {
@@ -329,8 +331,10 @@ with open(sys.argv[1], "w", encoding="utf-8") as fh:
 
 task model_eval {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Evaluates a trained DeepVariant model checkpoint directory against evaluation TFRecords and outputs evaluation metrics"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/deepvariant-model-train/deepvariant-model-train.wdl"
     outputs: {

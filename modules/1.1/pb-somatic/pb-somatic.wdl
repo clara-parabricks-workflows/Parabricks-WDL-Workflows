@@ -6,8 +6,10 @@ version 1.1
 
 task somatic {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Aligns tumor (and optional normal) FASTQ reads with BWA-MEM, marks duplicates, optionally performs BQSR, and calls somatic variants with Mutect2 using NVIDIA Clara Parabricks somatic."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/pb-somatic/pb-somatic.wdl"
     outputs: {

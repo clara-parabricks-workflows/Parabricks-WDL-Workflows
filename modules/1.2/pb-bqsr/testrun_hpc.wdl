@@ -5,8 +5,11 @@ import "./pb-bqsr.wdl" as pb_bqsr
 
 workflow bqsr_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks bqsr using WILDS test data"
     outputs: {
       recal_table: "Generated BQSR recalibration table file",
@@ -51,8 +54,11 @@ workflow bqsr_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the Parabricks bqsr recalibration report exists and is non-empty"
     outputs: {
       report: "Validation report summarizing pb-bqsr output checks"

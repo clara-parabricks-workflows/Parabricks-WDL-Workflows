@@ -4,8 +4,10 @@ import "./starfusion-build.wdl" as starfusion_build_mod
 
 workflow starfusion_build_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC test workflow demonstrating CTAT/STAR-Fusion genome library construction on a mini human test dataset"
     outputs: {
       genome_lib_tar: "Compressed tarball containing the built CTAT/STAR-Fusion genome library",
@@ -45,8 +47,10 @@ workflow starfusion_build_example {
 
 task download_starfusion_testdata {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Downloads nf-core mini STAR-Fusion reference genome, GTF, fusion annotation library, and filter rules"
     outputs: {
       reference_fasta: "Mini human reference genome FASTA file",
@@ -94,8 +98,10 @@ task download_starfusion_testdata {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Validates that the STAR-Fusion genome library tarball exists, is non-empty, and contains built index files"
     outputs: {
       report: "Validation report summarizing STAR-Fusion genome library archive checks"

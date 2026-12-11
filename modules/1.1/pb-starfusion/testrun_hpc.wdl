@@ -4,8 +4,11 @@ import "./pb-starfusion.wdl" as pb_starfusion
 
 workflow starfusion_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks starfusion using nf-core minigenome test data"
     outputs: {
       out_dir_tar: "Compressed tarball containing STAR-Fusion output files",
@@ -42,8 +45,11 @@ workflow starfusion_example {
 
 task prepare_test_data {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Downloads nf-core STAR-Fusion minigenome test assets and builds a CTAT genome library and chimeric junction file"
     outputs: {
       genome_lib_tar: "Compressed tarball of the mini CTAT genome library",
@@ -113,8 +119,11 @@ task prepare_test_data {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the pb-starfusion output tarball exists and contains STAR-Fusion predictions"
     outputs: {
       report: "Validation report summarizing pb-starfusion output checks"

@@ -5,8 +5,11 @@ import "./pb-ont-germline.wdl" as pb_ont_germline_pipeline
 
 workflow pb_ont_germline_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "HPC GPU test workflow for the pb-ont-germline WDL 1.2 pipeline using auto-provisioned WILDS test data with omitted reference_fasta_fai to verify conditional FASTA index generation."
     outputs: {
       bam: "Aligned BAM file produced by the pb-ont-germline pipeline.",
@@ -53,8 +56,11 @@ workflow pb_ont_germline_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validate that all expected pb-ont-germline pipeline output files and conditionally built FASTA index exist and are non-empty."
     outputs: {
       report: "Validation report summarizing output checks."

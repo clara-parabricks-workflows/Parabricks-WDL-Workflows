@@ -6,8 +6,11 @@ import "./pb-rna-fq2bam.wdl" as pb_rna_fq2bam
 
 workflow rna_fq2bam_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks rna_fq2bam with WILDS ww-star and ww-testdata"
     outputs: {
       bam: "Aligned RNA-Seq BAM file",
@@ -75,8 +78,11 @@ workflow rna_fq2bam_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that pb-rna-fq2bam output files exist and are non-empty"
     outputs: {
       report: "Validation report summarizing pb-rna-fq2bam output checks"

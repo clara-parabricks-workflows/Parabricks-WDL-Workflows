@@ -4,8 +4,10 @@ import "./deepvariant-model-train.wdl" as deepvariant_model_train_mod
 
 workflow deepvariant_model_train_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow demonstrating DeepVariant model_train and model_eval on synthetic TFRecord examples"
     outputs: {
       model_dir_tar: "Compressed tarball containing the trained DeepVariant model directory",
@@ -74,8 +76,10 @@ workflow deepvariant_model_train_example {
 
 task prepare_test_data {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Generates minimal synthetic DeepVariant training and evaluation TFRecords, dataset configs, and example_info.json for smoke testing"
     outputs: {
       train_tfrecord: "Synthetic training TFRecord shard (.tfrecord.gz)",
@@ -154,8 +158,10 @@ with open("eval.dataset_config.pbtxt", "w", encoding="utf-8") as fh:
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Validates that the DeepVariant model training and evaluation tarballs and training log exist and are non-empty"
     outputs: {
       report: "Validation report summarizing DeepVariant model_train and model_eval archive checks"

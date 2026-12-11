@@ -9,8 +9,11 @@ import "../../../modules/1.1/samtools-faidx/samtools-faidx.wdl" as samtools_faid
 
 workflow pb_haplotypecaller {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "End-to-end NVIDIA Clara Parabricks HaplotypeCaller germline variant calling pipeline (WDL 1.1) that conditionally builds a missing reference FASTA index (.fai) before running GPU-accelerated GATK HaplotypeCaller."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.1/pb-haplotypecaller/pb-haplotypecaller.wdl"
     outputs: {

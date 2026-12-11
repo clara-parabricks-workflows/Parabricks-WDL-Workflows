@@ -7,8 +7,10 @@ version 1.1
 
 task make_examples {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Runs NVIDIA Parabricks GPU-accelerated make_examples in training mode to generate labeled TensorFlow Example TFRecord shards for DeepVariant model training"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/pb-make-examples/pb-make-examples.wdl"
     outputs: {

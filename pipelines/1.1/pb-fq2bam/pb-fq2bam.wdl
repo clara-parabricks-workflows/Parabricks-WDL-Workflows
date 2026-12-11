@@ -10,8 +10,11 @@ import "../../../modules/1.1/samtools-faidx/samtools-faidx.wdl" as samtools_faid
 
 workflow pb_fq2bam {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "End-to-end NVIDIA Clara Parabricks fq2bam pipeline (WDL 1.1) that conditionally builds missing reference FASTA (.fai) and BWA index files before running GPU-accelerated BWA-MEM alignment, sorting, duplicate marking, and optional BQSR."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.1/pb-fq2bam/pb-fq2bam.wdl"
     outputs: {

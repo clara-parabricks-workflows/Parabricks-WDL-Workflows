@@ -6,8 +6,11 @@ import "./pb-applybqsr.wdl" as pb_applybqsr
 
 workflow applybqsr_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks applybqsr using WILDS test data"
     outputs: {
       bam: "Recalibrated output BAM file",
@@ -74,8 +77,11 @@ workflow applybqsr_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the Parabricks applybqsr BAM and index files exist and are valid"
     outputs: {
       report: "Validation report summarizing pb-applybqsr output checks"

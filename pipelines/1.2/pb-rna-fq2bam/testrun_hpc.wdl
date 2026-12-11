@@ -5,8 +5,11 @@ import "./pb-rna-fq2bam.wdl" as pb_rna_fq2bam_wf
 
 workflow pb_rna_fq2bam_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "HPC GPU test workflow demonstrating the pb-rna-fq2bam WDL 1.2 pipeline using WILDS test data"
     outputs: {
       bam: "Aligned RNA-Seq BAM file produced by the pb-rna-fq2bam pipeline",
@@ -61,8 +64,11 @@ workflow pb_rna_fq2bam_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that pb-rna-fq2bam pipeline output files and QC metrics directory exist, are non-empty, and pass samtools quickcheck"
     outputs: {
       report: "Validation report summarizing pb-rna-fq2bam pipeline output checks"

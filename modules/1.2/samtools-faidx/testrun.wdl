@@ -5,8 +5,10 @@ import "./samtools-faidx.wdl" as samtools_faidx_mod
 
 workflow samtools_faidx_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Test workflow demonstrating samtools faidx FASTA indexing with WILDS test data"
     outputs: {
       fasta_fai: "Generated FASTA index (.fai) file",
@@ -37,8 +39,10 @@ workflow samtools_faidx_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Validates that the samtools faidx output file exists, is non-empty, and has valid 5-column FAI format"
     outputs: {
       report: "Validation report summarizing samtools faidx output checks"

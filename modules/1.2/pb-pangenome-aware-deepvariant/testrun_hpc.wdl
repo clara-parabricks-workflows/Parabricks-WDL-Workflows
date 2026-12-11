@@ -5,8 +5,10 @@ import "./pb-pangenome-aware-deepvariant.wdl" as pb_pangenome_aware_deepvariant
 
 workflow pb_pangenome_aware_deepvariant_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow for the pb-pangenome-aware-deepvariant WDL 1.2 module."
     outputs: {
       vcf: "Output VCF file produced by pb-pangenome-aware-deepvariant.",
@@ -54,8 +56,10 @@ workflow pb_pangenome_aware_deepvariant_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Validate that the pb-pangenome-aware-deepvariant output VCF exists and is non-empty."
     outputs: {
       report: "Validation report summarizing output checks."

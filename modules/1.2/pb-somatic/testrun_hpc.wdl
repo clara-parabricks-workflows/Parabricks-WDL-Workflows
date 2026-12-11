@@ -6,8 +6,10 @@ import "./pb-somatic.wdl" as pb_somatic
 
 workflow pb_somatic_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow for the pb-somatic WDL 1.2 module using auto-provisioned WILDS test data."
     outputs: {
       tumor_bam: "Aligned tumor BAM file produced by pb-somatic.",
@@ -63,8 +65,10 @@ workflow pb_somatic_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Validate that all expected pb-somatic output files and directories exist and are non-empty."
     outputs: {
       report: "Validation report summarizing output checks."

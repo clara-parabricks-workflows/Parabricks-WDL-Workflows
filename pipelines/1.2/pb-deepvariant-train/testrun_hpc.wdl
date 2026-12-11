@@ -6,8 +6,10 @@ import "./pb-deepvariant-train.wdl" as pb_deepvariant_train_mod
 
 workflow pb_deepvariant_train_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow that downloads DeepVariant chr20 quickstart data, runs end-to-end pb_deepvariant_train (make_examples, shuffle, model_train), and validates all outputs"
     outputs: {
       train_shuffled_tfrecords: "Globally shuffled training TFRecord shards",

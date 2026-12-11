@@ -2,8 +2,11 @@ version 1.2
 
 task bam2fq {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Converts a BAM or CRAM alignment file to gzipped FASTQ format using NVIDIA Clara Parabricks bam2fq"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-bam2fq/pb-bam2fq.wdl"
     outputs: {

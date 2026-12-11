@@ -5,8 +5,11 @@ import "./pb-postpon.wdl" as pb_postpon
 
 workflow postpon_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks postpon Panel of Normals VCF annotation using WILDS test data"
     outputs: {
       annotated_vcf: "Output PON-annotated VCF file",
@@ -46,8 +49,11 @@ workflow postpon_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the Parabricks postpon annotated VCF exists, is non-empty, and has a valid VCF header"
     outputs: {
       report: "Validation report summarizing pb-postpon output checks"

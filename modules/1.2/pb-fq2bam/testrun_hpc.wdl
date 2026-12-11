@@ -6,8 +6,10 @@ import "./pb-fq2bam.wdl" as pb_fq2bam
 
 workflow pb_fq2bam_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow for the pb-fq2bam WDL 1.2 module using auto-provisioned WILDS test data."
     outputs: {
       bam: "Aligned BAM file produced by pb-fq2bam.",

@@ -6,8 +6,10 @@ version 1.2
 
 task pangenome_aware_deepvariant {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Calls germline variants from an aligned BAM/CRAM file using a pangenome reference graph (GBZ) with NVIDIA Clara Parabricks pangenome_aware_deepvariant."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-pangenome-aware-deepvariant/pb-pangenome-aware-deepvariant.wdl"
     outputs: {

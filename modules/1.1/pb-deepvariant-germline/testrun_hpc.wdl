@@ -6,8 +6,10 @@ import "./pb-deepvariant-germline.wdl" as pb_deepvariant_germline
 
 workflow pb_deepvariant_germline_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow for the pb-deepvariant-germline WDL 1.1 module using auto-provisioned WILDS test data."
     outputs: {
       bam: "Aligned BAM file produced by pb-deepvariant-germline.",
@@ -72,8 +74,10 @@ workflow pb_deepvariant_germline_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Validate that all expected pb-deepvariant-germline output files exist and are non-empty."
     outputs: {
       report: "Validation report summarizing output checks."

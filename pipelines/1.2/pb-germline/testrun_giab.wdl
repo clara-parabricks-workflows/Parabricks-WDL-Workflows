@@ -9,8 +9,11 @@ import "./pb-germline.wdl" as pb_germline_pipeline
 
 workflow pb_germline_giab_test {
   meta {
-    author: "Angel Pizarro"
-    email: "apizarro@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Large-scale GIAB GRCh38 + HG001 (NA12878) test workflow for the pb-germline WDL 1.2 pipeline. Accepts optional pre-staged local reference, index (directory, files, or tarball), and FASTQ inputs at runtime, downloads missing inputs from the public AWS S3 giab bucket, and automatically builds missing .fai and BWA indices from the reference FASTA."
     outputs: {
       bam: "Aligned GRCh38 BAM file for GIAB HG001 produced by pb-germline.",

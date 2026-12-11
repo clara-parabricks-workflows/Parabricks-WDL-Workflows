@@ -6,8 +6,10 @@ import "./pb-make-examples.wdl" as pb_make_examples
 
 workflow make_examples_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow that downloads DeepVariant chr20 quickstart data, runs pbrun make_examples, and validates generated TFRecord shards"
     outputs: {
       tfrecords: "Generated labeled TFRecord shards from pbrun make_examples",

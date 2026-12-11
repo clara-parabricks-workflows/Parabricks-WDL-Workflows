@@ -2,8 +2,11 @@ version 1.2
 
 task rna_fq2bam {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Aligns RNA-Seq FASTQ reads using STAR and optionally marks duplicates with NVIDIA Clara Parabricks rna_fq2bam"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-rna-fq2bam/pb-rna-fq2bam.wdl"
     outputs: {

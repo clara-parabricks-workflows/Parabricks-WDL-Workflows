@@ -2,8 +2,11 @@ version 1.2
 
 task bqsr {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Generates a Base Quality Score Recalibration (BQSR) report from an aligned BAM/CRAM file using NVIDIA Clara Parabricks bqsr"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-bqsr/pb-bqsr.wdl"
     outputs: {

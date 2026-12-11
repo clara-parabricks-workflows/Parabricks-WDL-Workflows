@@ -2,8 +2,11 @@ version 1.2
 
 task dbsnp {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Annotates variant calls in a VCF file with known variant IDs from a dbSNP database using NVIDIA Clara Parabricks dbsnp"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-dbsnp/pb-dbsnp.wdl"
     outputs: {

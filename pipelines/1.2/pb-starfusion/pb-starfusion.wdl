@@ -8,8 +8,11 @@ import "../../../modules/1.2/starfusion-build/starfusion-build.wdl" as starfusio
 
 workflow pb_starfusion {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "End-to-end RNA-Seq fusion transcript detection pipeline using NVIDIA Clara Parabricks rna_fq2bam and starfusion with conditional FASTA, STAR, and CTAT genome library indexing"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.2/pb-starfusion/pb-starfusion.wdl"
     outputs: {

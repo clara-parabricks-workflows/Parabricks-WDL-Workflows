@@ -5,8 +5,10 @@ import "./pb-pangenome-germline.wdl" as pb_pangenome_germline
 
 workflow pb_pangenome_germline_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "HPC GPU test workflow for the pb-pangenome-germline WDL 1.2 module."
     outputs: {
       bam: "Aligned BAM file produced by pb-pangenome-germline.",
@@ -71,8 +73,10 @@ workflow pb_pangenome_germline_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Validate that all expected pb-pangenome-germline output files exist and are non-empty."
     outputs: {
       report: "Validation report summarizing output checks."

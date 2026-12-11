@@ -5,8 +5,10 @@ import "./bwameth-index.wdl" as bwameth_index_mod
 
 workflow bwameth_index_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Test workflow demonstrating bwa-meth reference indexing with WILDS test data"
     outputs: {
       bwameth_index_tar: "Compressed tarball containing the generated bwa-meth index files",
@@ -40,8 +42,10 @@ workflow bwameth_index_example {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Validates that the bwa-meth index tarball exists, is non-empty, and contains expected index files"
     outputs: {
       report: "Validation report summarizing bwa-meth index tarball checks"

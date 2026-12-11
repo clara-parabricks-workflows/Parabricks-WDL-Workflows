@@ -6,8 +6,11 @@ import "../../../modules/1.1/samtools-faidx/samtools-faidx.wdl" as samtools_faid
 
 workflow pb_rna_fq2bam {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "End-to-end RNA-Seq FASTQ-to-BAM/CRAM splice-aware alignment pipeline using NVIDIA Clara Parabricks rna_fq2bam with conditional reference FASTA indexing (samtools faidx) and conditional STAR genome indexing (WILDS ww-star)"
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/pipelines/1.1/pb-rna-fq2bam/pb-rna-fq2bam.wdl"
     outputs: {

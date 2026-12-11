@@ -6,8 +6,10 @@ version 1.2
 
 task pangenome_germline {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Aligns FASTQ reads to a pangenome graph with Giraffe and calls germline variants with Pangenome-aware DeepVariant using NVIDIA Clara Parabricks pangenome_germline."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-pangenome-germline/pb-pangenome-germline.wdl"
     outputs: {

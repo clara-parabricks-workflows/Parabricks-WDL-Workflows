@@ -6,8 +6,10 @@ version 1.2
 
 task ont_germline {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Aligns Oxford Nanopore (ONT) long reads with minimap2 and calls germline variants with DeepVariant using NVIDIA Clara Parabricks ont_germline."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.2/pb-ont-germline/pb-ont-germline.wdl"
     outputs: {

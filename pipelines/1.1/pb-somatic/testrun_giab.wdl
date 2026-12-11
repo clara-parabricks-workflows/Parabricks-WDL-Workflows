@@ -9,8 +9,11 @@ import "./pb-somatic.wdl" as pb_somatic_pipeline
 
 workflow pb_somatic_giab_test {
   meta {
-    author: "Angel Pizarro"
-    email: "apizarro@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Large-scale GIAB GRCh38 + HG008 (tumor/matched normal) test workflow for the pb-somatic WDL 1.1 pipeline. Accepts optional pre-staged local reference, index, and FASTQ inputs at runtime, downloads missing inputs from the public AWS S3 giab bucket, and automatically builds missing .fai and BWA indices from the reference FASTA."
     outputs: {
       tumor_bam: "Aligned GRCh38 tumor BAM file for GIAB HG008-T produced by pb-somatic.",

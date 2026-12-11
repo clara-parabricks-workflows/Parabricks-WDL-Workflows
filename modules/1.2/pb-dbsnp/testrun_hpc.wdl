@@ -5,8 +5,11 @@ import "./pb-dbsnp.wdl" as pb_dbsnp
 
 workflow dbsnp_example {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Test workflow demonstrating NVIDIA Clara Parabricks dbsnp variant annotation using WILDS test data"
     outputs: {
       annotated_vcf: "VCF file annotated with dbSNP rsIDs",
@@ -45,8 +48,11 @@ workflow dbsnp_example {
 
 task create_test_vcf {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Creates a small unannotated test VCF by stripping IDs from a slice of the downloaded dbSNP VCF"
     outputs: {
       test_vcf: "Unannotated test VCF containing chr1 variants without rsIDs"
@@ -82,8 +88,11 @@ task create_test_vcf {
 
 task validate_outputs {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>",
+      "NVIDIA Clara Parabricks Team"
+    ]
     description: "Validates that the pb-dbsnp output VCF exists, is non-empty, and contains VCF headers"
     outputs: {
       report: "Validation report summarizing pb-dbsnp output checks"

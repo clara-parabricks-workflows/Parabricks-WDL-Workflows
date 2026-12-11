@@ -6,8 +6,10 @@ version 1.1
 
 task deepvariant_germline {
   meta {
-    author: "Gary Burnett"
-    email: "gburnett@nvidia.com"
+    authors: [
+      "Gary Burnett <gburnett@nvidia.com>",
+      "Angel Pizarro <apizarro@nvidia.com>"
+    ]
     description: "Aligns FASTQ reads with BWA-MEM, sorts alignments, marks duplicates, optionally performs BQSR, and calls germline variants using NVIDIA Clara Parabricks deepvariant_germline."
     url: "https://raw.githubusercontent.com/clara-parabricks-workflows/Parabricks-WDL-Workflows/refs/heads/main/modules/1.1/pb-deepvariant-germline/pb-deepvariant-germline.wdl"
     outputs: {
