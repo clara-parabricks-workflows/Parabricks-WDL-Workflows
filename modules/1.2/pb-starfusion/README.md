@@ -23,7 +23,8 @@ Runs `pbrun starfusion` to detect candidate fusion transcripts.
 | Name | Type | Default | Description |
 | --- | --- | --- | --- |
 | `chimeric_junction` | `File` | *(required)* | `Chimeric.out.junction` file from STAR or `pb-rna-fq2bam` |
-| `genome_lib_dir` | `Directory` | *(required)* | CTAT genome resource library directory |
+| `genome_lib_dir` | `Directory?` | `None` | Optional CTAT genome resource library directory; takes precedence over `genome_lib_tar` |
+| `genome_lib_tar` | `File?` | `None` | Optional compressed tarball containing the CTAT genome resource library directory; required unless `genome_lib_dir` is provided |
 | `output_prefix` | `String` | `"starfusion_out"` | Name of the STAR-Fusion output directory |
 | `extra_args` | `Array[String]?` | `None` | Additional arguments passed to `pbrun starfusion` |
 | `cpu_cores` | `Int` | `8` | Number of CPU cores allocated and passed to `--num-threads` |

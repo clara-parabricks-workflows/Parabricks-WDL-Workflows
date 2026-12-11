@@ -20,8 +20,8 @@ task fq2bam_meth {
     operation: "sequence_alignment,read_mapping"
     input_sample_required: "reads:dna_sequence:fastq"
     input_sample_optional: "none"
-    input_reference_required: "reference_fasta:dna_sequence:fasta,bwameth_index_tar:data_index:tar_format"
-    input_reference_optional: "reference_fasta_fai:data_index:fai,interval_file:genomic_feature:bed,known_sites:variation_data:vcf"
+    input_reference_required: "reference_fasta:dna_sequence:fasta"
+    input_reference_optional: "reference_fasta_fai:data_index:fai,bwameth_index_tar:data_index:tar_format,bwameth_index_files:data_index:binary_format,interval_file:genomic_feature:bed,known_sites:variation_data:vcf"
     output_sample: "bam:nucleic_acid_sequence_alignment:bam,bai:data_index:bai,meth_metrics_file:quality_control_report:text_format,bqsr_table:quality_control_report:text_format"
     output_reference: "none"
   }
@@ -30,7 +30,8 @@ task fq2bam_meth {
     reads: "Array of BS-Seq FASTQ files to align (pairs of R1/R2 for paired-end, or one or more files for single-ended)."
     reference_fasta: "Reference genome FASTA file."
     reference_fasta_fai: "Optional reference genome FASTA index (.fai) file."
-    bwameth_index_tar: "Tarball containing bwa-meth index files (.bwameth.c2t and .bwameth.c2t.{amb,ann,bwt,pac,sa})."
+    bwameth_index_tar: "Optional tarball containing bwa-meth index files (.bwameth.c2t and .bwameth.c2t.{amb,ann,bwt,pac,sa}); required unless bwameth_index_files is provided."
+    bwameth_index_files: "Optional array of pre-built local bwa-meth index files (.bwameth.c2t and .bwameth.c2t.{amb,ann,bwt,pac,sa}); takes precedence over bwameth_index_tar."
     interval_file: "Optional array of interval files (.bed, .interval_list, .intervals, .list, .picard) restricting BQSR regions."
     known_sites: "Optional array of known variant sites VCF/VCF.GZ files for Base Quality Score Recalibration (BQSR)."
     output_fmt: "Output alignment format: 'bam' or 'cram' (default: 'bam')."
@@ -49,7 +50,8 @@ task fq2bam_meth {
     Array[File] reads
     File reference_fasta
     File? reference_fasta_fai
-    File bwameth_index_tar
+    File? bwameth_index_tar
+    Array[File]? bwameth_index_files
     Array[File]? interval_file
     Array[File]? known_sites
     String output_fmt = "bam"
@@ -66,6 +68,9 @@ task fq2bam_meth {
 
   String extension_bam = output_fmt
   String extension_bam_index = if output_fmt == "cram" then "crai" else "bai"
+  Array[File] bwameth_index_file_list = select_first([bwameth_index_files, []])
+  Boolean has_bwameth_index_files = length(bwameth_index_file_list) > 0
+  String bwameth_index_tar_str = if defined(bwameth_index_tar) then "~{select_first([bwameth_index_tar])}" else ""
   Array[File] known_sites_files = select_first([known_sites, []])
   Array[File] interval_files = select_first([interval_file, []])
   Array[String] extra_args_list = select_first([extra_args, []])
@@ -78,12 +83,22 @@ task fq2bam_meth {
 
     ref_name="$(basename "~{reference_fasta}")"
 
-    # Extract bwa-meth index tarball and stage converted reference/index files in cwd
-    mkdir -p bwameth_index_extracted
-    tar -xf "~{bwameth_index_tar}" -C bwameth_index_extracted
-    while IFS= read -r -d '' idx_file; do
-      mv -f "$idx_file" "./$(basename "$idx_file")"
-    done < <(find bwameth_index_extracted -type f \( -name "*.bwameth.c2t*" -o -name "*.amb" -o -name "*.ann" -o -name "*.bwt" -o -name "*.pac" -o -name "*.sa" \) -print0)
+    # Stage pre-built bwa-meth index files or extract tarball alongside the reference FASTA in cwd
+    if [[ "~{has_bwameth_index_files}" == "true" ]]; then
+      bwameth_files=("~{sep('" "', bwameth_index_file_list)}")
+      for idx_file in "${bwameth_files[@]}"; do
+        ln -sf "$idx_file" "./$(basename "$idx_file")"
+      done
+    elif [[ -n "~{bwameth_index_tar_str}" ]]; then
+      mkdir -p bwameth_index_extracted
+      tar -xf "~{bwameth_index_tar_str}" -C bwameth_index_extracted
+      while IFS= read -r -d '' idx_file; do
+        mv -f "$idx_file" "./$(basename "$idx_file")"
+      done < <(find bwameth_index_extracted -type f \( -name "*.bwameth.c2t*" -o -name "*.amb" -o -name "*.ann" -o -name "*.bwt" -o -name "*.pac" -o -name "*.sa" \) -print0)
+    else
+      echo "ERROR: Either bwameth_index_files or bwameth_index_tar must be provided." >&2
+      exit 1
+    fi
 
     ln -sf "~{reference_fasta}" "./${ref_name}"
     if [[ -n "~{reference_fasta_fai}" ]]; then

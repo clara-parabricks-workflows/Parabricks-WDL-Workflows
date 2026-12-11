@@ -9,13 +9,13 @@ NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated bisulfite sequencin
 This pipeline orchestrates bisulfite reference indexing and GPU-accelerated methylation-aware alignment from raw BS-Seq FASTQ reads:
 
 1. **Conditional FASTA indexing (`samtools-faidx`)**: If `reference_fasta_fai` is omitted, builds `<reference>.fai` from `reference_fasta`.
-2. **Conditional bwa-meth indexing (`bwameth-index`)**: If `bwameth_index_tar` is omitted, builds a bwa-meth bisulfite reference index tarball from `reference_fasta`.
+2. **Conditional bwa-meth indexing (`bwameth-index`)**: If neither `bwameth_index_files` nor `bwameth_index_tar` is provided, builds a bwa-meth bisulfite reference index tarball from `reference_fasta`.
 3. **GPU-accelerated BS-Seq alignment (`pb-fq2bam-meth`)**: Runs `pbrun fq2bam_meth` using the resolved indices and optional methylation metrics, BQSR known sites, and interval files.
 
 ## Optional Index Auto-Build Behavior
 
 - Providing `reference_fasta_fai` skips `samtools_faidx`.
-- Providing `bwameth_index_tar` skips `bwameth_index`.
+- Providing `bwameth_index_files` (staged via zero-copy symlinks, takes precedence) or `bwameth_index_tar` skips `bwameth_index`.
 - Omitting either index triggers automatic index generation and resolves the resulting file via `select_first([...])`. Any newly built index is exposed as an optional workflow output (`built_fasta_fai`, `built_bwameth_index_tar`) for reuse.
 
 ## Inputs
@@ -25,7 +25,8 @@ This pipeline orchestrates bisulfite reference indexing and GPU-accelerated meth
 | `reads` | `Array[File]` | *required* | BS-Seq FASTQ files to align (R1/R2 pairs for paired-end, or one or more files for single-ended) |
 | `reference_fasta` | `File` | *required* | Reference genome FASTA file |
 | `reference_fasta_fai` | `File?` | `None` | Optional pre-built FASTA index (`.fai`); auto-built if omitted |
-| `bwameth_index_tar` | `File?` | `None` | Optional pre-built bwa-meth index tarball; auto-built if omitted |
+| `bwameth_index_tar` | `File?` | `None` | Optional pre-built bwa-meth index tarball; auto-built if neither `bwameth_index_files` nor `bwameth_index_tar` is provided |
+| `bwameth_index_files` | `Array[File]?` | `None` | Optional pre-built local bwa-meth index files (`.bwameth.c2t*`); avoids tarball extraction and takes precedence over `bwameth_index_tar` |
 | `interval_file` | `Array[File]?` | `None` | Optional interval files restricting BQSR regions |
 | `known_sites` | `Array[File]?` | `None` | Optional known variant sites VCF/VCF.GZ files for BQSR |
 | `output_fmt` | `String` | `"bam"` | Output format (`"bam"` or `"cram"`) |

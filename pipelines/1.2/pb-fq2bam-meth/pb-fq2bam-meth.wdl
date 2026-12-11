@@ -20,7 +20,7 @@ workflow pb_fq2bam_meth {
       meth_metrics_file: "Optional methylation metrics file generated when meth_metrics is true.",
       bqsr_table: "Optional Base Quality Score Recalibration (BQSR) report table generated when known_sites are provided.",
       built_fasta_fai: "FASTA index (.fai) file generated when reference_fasta_fai was omitted.",
-      built_bwameth_index_tar: "bwa-meth index tarball generated when bwameth_index_tar was omitted."
+      built_bwameth_index_tar: "bwa-meth index tarball generated when no pre-built bwa-meth index (bwameth_index_dir, bwameth_index_files, or bwameth_index_tar) was provided."
     }
   }
 
@@ -28,7 +28,9 @@ workflow pb_fq2bam_meth {
     reads: "Array of BS-Seq FASTQ files to align (R1/R2 pairs for paired-end, or one or more files for single-ended)."
     reference_fasta: "Reference genome FASTA file."
     reference_fasta_fai: "Optional pre-built reference genome FASTA index (.fai) file; automatically built with samtools faidx if omitted."
-    bwameth_index_tar: "Optional pre-built tarball containing bwa-meth index files; automatically built with bwameth-index if omitted."
+    bwameth_index_tar: "Optional pre-built tarball containing bwa-meth index files (.bwameth.c2t and .bwameth.c2t.{amb,ann,bwt,pac,sa}); automatically built with bwameth-index if no pre-built bwa-meth index is provided."
+    bwameth_index_files: "Optional array of pre-built local bwa-meth index files (.bwameth.c2t and .bwameth.c2t.{amb,ann,bwt,pac,sa}); avoids tarball extraction and takes precedence over bwameth_index_tar."
+    bwameth_index_dir: "Optional directory containing pre-built local bwa-meth index files (.bwameth.c2t and .bwameth.c2t.{amb,ann,bwt,pac,sa}); avoids tarball extraction and takes precedence over bwameth_index_files and bwameth_index_tar."
     interval_file: "Optional array of interval files (.bed, .interval_list, .intervals, .list, .picard) restricting BQSR regions."
     known_sites: "Optional array of known variant sites VCF/VCF.GZ files for Base Quality Score Recalibration (BQSR)."
     output_fmt: "Output alignment format: 'bam' or 'cram' (default: 'bam')."
@@ -52,6 +54,8 @@ workflow pb_fq2bam_meth {
     File reference_fasta
     File? reference_fasta_fai
     File? bwameth_index_tar
+    Array[File]? bwameth_index_files
+    Directory? bwameth_index_dir
     Array[File]? interval_file
     Array[File]? known_sites
     String output_fmt = "bam"
@@ -70,6 +74,9 @@ workflow pb_fq2bam_meth {
     Int faidx_memory_gb = 4
   }
 
+  Array[File] bwameth_index_file_list = select_first([bwameth_index_files, []])
+  Boolean has_prebuilt_bwameth_index = defined(bwameth_index_dir) || length(bwameth_index_file_list) > 0 || defined(bwameth_index_tar)
+
   if (!defined(reference_fasta_fai)) {
     call samtools_faidx_mod.samtools_faidx {
       reference_fasta = reference_fasta,
@@ -78,7 +85,7 @@ workflow pb_fq2bam_meth {
     }
   }
 
-  if (!defined(bwameth_index_tar)) {
+  if (!has_prebuilt_bwameth_index) {
     call bwameth_index_mod.bwameth_index {
       reference_fasta = reference_fasta,
       cpu_cores = bwameth_index_cpu_cores,
@@ -87,13 +94,15 @@ workflow pb_fq2bam_meth {
   }
 
   File resolved_fasta_fai = select_first([reference_fasta_fai, samtools_faidx.fasta_fai])
-  File resolved_bwameth_index_tar = select_first([bwameth_index_tar, bwameth_index.bwameth_index_tar])
+  File? resolved_bwameth_index_tar = if defined(bwameth_index_tar) then bwameth_index_tar else bwameth_index.bwameth_index_tar
 
   call pb_fq2bam_meth_mod.fq2bam_meth {
     reads = reads,
     reference_fasta = reference_fasta,
     reference_fasta_fai = resolved_fasta_fai,
     bwameth_index_tar = resolved_bwameth_index_tar,
+    bwameth_index_files = bwameth_index_files,
+    bwameth_index_dir = bwameth_index_dir,
     interval_file = interval_file,
     known_sites = known_sites,
     output_fmt = output_fmt,

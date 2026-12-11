@@ -18,7 +18,10 @@ workflow pb_starfusion {
       duplicate_metrics_file: "Duplicate marking metrics file if duplicate_metrics is enabled",
       chimeric_junction: "Chimeric junction file (Chimeric.out.junction) fed into starfusion",
       qc_metrics_dir: "Directory containing QC metrics if qc_metrics is enabled",
-      out_dir: "Directory containing STAR-Fusion output files and candidate fusion predictions"
+      out_dir: "Directory containing STAR-Fusion output files and candidate fusion predictions",
+      built_fasta_fai: "FASTA index (.fai) file generated when reference_fasta_fai was omitted",
+      built_star_index_tar: "STAR genome index tarball generated when no pre-built STAR index (star_genome_lib_dir, star_index_files, or star_index_tar) was provided",
+      built_starfusion_genome_lib_dir: "CTAT/STAR-Fusion genome library directory generated when neither starfusion_genome_lib_dir nor starfusion_genome_lib_tar was provided"
     }
   }
 
@@ -27,9 +30,11 @@ workflow pb_starfusion {
     reference_fasta: "Reference genome FASTA file"
     reference_fasta_fai: "Optional pre-built FASTA index (.fai) file; generated automatically via samtools faidx if omitted"
     reference_gtf: "Optional reference gene annotation GTF file (required when building STAR index or CTAT genome library)"
-    star_index_tar: "Optional pre-built STAR genome index tarball; built automatically via WILDS ww-star if neither star_index_tar nor star_genome_lib_dir is provided"
-    star_genome_lib_dir: "Optional pre-built native STAR genome index directory"
-    starfusion_genome_lib_dir: "Optional pre-built CTAT/STAR-Fusion genome library directory; built automatically via starfusion_build if omitted"
+    star_index_tar: "Optional pre-built STAR genome index tarball; built automatically via WILDS ww-star if no pre-built STAR index is provided"
+    star_index_files: "Optional array of pre-built local STAR genome index files; avoids tarball extraction and takes precedence over star_index_tar"
+    star_genome_lib_dir: "Optional pre-built native STAR genome index directory; takes precedence over star_index_files and star_index_tar"
+    starfusion_genome_lib_dir: "Optional pre-built CTAT/STAR-Fusion genome library directory; takes precedence over starfusion_genome_lib_tar"
+    starfusion_genome_lib_tar: "Optional pre-built CTAT/STAR-Fusion genome library tarball; built automatically via starfusion_build if neither starfusion_genome_lib_dir nor starfusion_genome_lib_tar is provided"
     fusion_annot_lib: "Optional CTAT fusion annotation library file (required when building CTAT genome library)"
     annot_filter_rule: "Optional STAR-Fusion annotation filter rule file (required when building CTAT genome library)"
     pfam_db: "Pfam database name or path passed to prep_genome_lib.pl --pfam_db when building CTAT genome library"
@@ -62,8 +67,10 @@ workflow pb_starfusion {
     File? reference_fasta_fai
     File? reference_gtf
     File? star_index_tar
+    Array[File]? star_index_files
     Directory? star_genome_lib_dir
     Directory? starfusion_genome_lib_dir
+    File? starfusion_genome_lib_tar
     File? fusion_annot_lib
     File? annot_filter_rule
     String pfam_db = "current"
@@ -95,13 +102,17 @@ workflow pb_starfusion {
     String docker_image = "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1"
   }
 
+  Array[File] star_index_file_list = select_first([star_index_files, []])
+  Boolean has_prebuilt_star_index = defined(star_genome_lib_dir) || length(star_index_file_list) > 0 || defined(star_index_tar)
+  Boolean has_prebuilt_starfusion_genome_lib = defined(starfusion_genome_lib_dir) || defined(starfusion_genome_lib_tar)
+
   if (!defined(reference_fasta_fai)) {
     call samtools_faidx_mod.samtools_faidx {
       reference_fasta = reference_fasta
     }
   }
 
-  if (!defined(star_index_tar) && !defined(star_genome_lib_dir)) {
+  if (!has_prebuilt_star_index) {
     call ww_star.build_index {
       reference_fasta = reference_fasta,
       reference_gtf = select_first([reference_gtf]),
@@ -113,7 +124,7 @@ workflow pb_starfusion {
     }
   }
 
-  if (!defined(starfusion_genome_lib_dir)) {
+  if (!has_prebuilt_starfusion_genome_lib) {
     call starfusion_build_mod.starfusion_build {
       reference_fasta = reference_fasta,
       reference_gtf = select_first([reference_gtf]),
@@ -128,13 +139,14 @@ workflow pb_starfusion {
 
   File resolved_reference_fasta_fai = select_first([reference_fasta_fai, samtools_faidx.fasta_fai])
   File? resolved_star_index_tar = if defined(star_index_tar) then star_index_tar else build_index.star_index_tar
-  Directory resolved_starfusion_genome_lib_dir = select_first([starfusion_genome_lib_dir, starfusion_build.genome_lib_dir])
+  Directory? resolved_starfusion_genome_lib_dir = if defined(starfusion_genome_lib_dir) then starfusion_genome_lib_dir else starfusion_build.genome_lib_dir
 
   call pb_rna_fq2bam_mod.rna_fq2bam {
     reads = reads,
     reference_fasta = reference_fasta,
     reference_fasta_fai = resolved_reference_fasta_fai,
     genome_lib_dir = star_genome_lib_dir,
+    star_index_files = star_index_files,
     star_index_tar = resolved_star_index_tar,
     output_prefix = output_prefix,
     output_fmt = output_fmt,
@@ -153,6 +165,7 @@ workflow pb_starfusion {
   call pb_starfusion_mod.starfusion {
     chimeric_junction = select_first([rna_fq2bam.chimeric_junction]),
     genome_lib_dir = resolved_starfusion_genome_lib_dir,
+    genome_lib_tar = starfusion_genome_lib_tar,
     output_prefix = "~{output_prefix}_starfusion",
     extra_args = starfusion_extra_args,
     cpu_cores = cpu_cores,
@@ -169,5 +182,8 @@ workflow pb_starfusion {
     File? chimeric_junction = rna_fq2bam.chimeric_junction
     Directory? qc_metrics_dir = rna_fq2bam.qc_metrics_dir
     Directory out_dir = starfusion.out_dir
+    File? built_fasta_fai = samtools_faidx.fasta_fai
+    File? built_star_index_tar = build_index.star_index_tar
+    Directory? built_starfusion_genome_lib_dir = starfusion_build.genome_lib_dir
   }
 }

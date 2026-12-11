@@ -25,8 +25,9 @@ Runs `pbrun rna_fq2bam` on RNA-Seq FASTQ inputs.
 | `reads` | `Array[File]` | *(required)* | Input RNA-Seq FASTQ files (R1/R2 pairs for paired-end, or individual files when `single_ended = true`) |
 | `reference_fasta` | `File` | *(required)* | Reference genome FASTA file |
 | `reference_fasta_fai` | `File` | *(required)* | FASTA index (`.fai`) corresponding to `reference_fasta` |
-| `genome_lib_dir` | `Directory?` | `None` | Native STAR genome index directory (provide either `genome_lib_dir` or `star_index_tar`) |
-| `star_index_tar` | `File?` | `None` | Compressed tarball containing the STAR genome index directory (takes precedence if provided) |
+| `genome_lib_dir` | `Directory?` | `None` | Optional native STAR genome index directory; takes precedence over `star_index_files` and `star_index_tar` |
+| `star_index_files` | `Array[File]?` | `None` | Optional pre-built local STAR genome index files; staged via zero-copy symlinks and takes precedence over `star_index_tar` |
+| `star_index_tar` | `File?` | `None` | Optional compressed tarball containing the STAR genome index directory; required unless `genome_lib_dir` or `star_index_files` is provided |
 | `output_prefix` | `String` | *(required)* | Prefix for output filenames |
 | `output_fmt` | `String` | `"bam"` | Output format (`"bam"` or `"cram"`) |
 | `single_ended` | `Boolean` | `false` | Set to `true` for single-end reads (`--in-se-fq`) |

@@ -18,8 +18,8 @@ task rna_fq2bam {
     operation: "sequence_alignment"
     input_sample_required: "reads:rna_sequence:fastq"
     input_sample_optional: "none"
-    input_reference_required: "reference_fasta:dna_sequence:fasta,reference_fasta_fai:data_index:fai,star_index_tar:data_index:tar_format"
-    input_reference_optional: "none"
+    input_reference_required: "reference_fasta:dna_sequence:fasta,reference_fasta_fai:data_index:fai"
+    input_reference_optional: "star_index_tar:data_index:tar_format,star_index_files:data_index:binary_format"
     output_sample: "bam:nucleic_acid_sequence_alignment:bam|cram,bai:data_index:bai|crai,duplicate_metrics_file:quality_report:textual_format,chimeric_junction:sequence_features:textual_format,qc_metrics_tar:quality_report:tar_format"
     output_reference: "none"
   }
@@ -28,7 +28,8 @@ task rna_fq2bam {
     reads: "Input RNA-Seq FASTQ files (pairs of R1/R2 files for paired-end, or individual files when single_ended is true)"
     reference_fasta: "Reference genome FASTA file"
     reference_fasta_fai: "FASTA index (.fai) file corresponding to reference_fasta"
-    star_index_tar: "Compressed tarball containing the STAR genome index directory (e.g., from WILDS ww-star build_index)"
+    star_index_tar: "Optional compressed tarball containing the STAR genome index directory (e.g., from WILDS ww-star build_index); required unless star_index_files is provided"
+    star_index_files: "Optional array of pre-built local STAR genome index files (e.g., Genome, SA, SAindex, genomeParameters.txt, chr*.txt, sjdb*.tab); avoids tarball extraction and takes precedence over star_index_tar"
     output_prefix: "Prefix for output filenames"
     output_fmt: "Output alignment format ('bam' or 'cram')"
     single_ended: "Whether input reads are single-ended (uses --in-se-fq instead of --in-fq)"
@@ -47,7 +48,8 @@ task rna_fq2bam {
     Array[File] reads
     File reference_fasta
     File reference_fasta_fai
-    File star_index_tar
+    File? star_index_tar
+    Array[File]? star_index_files
     String output_prefix
     String output_fmt = "bam"
     Boolean single_ended = false
@@ -65,25 +67,41 @@ task rna_fq2bam {
   String ref_name = basename(reference_fasta)
   String index_ext = if output_fmt == "cram" then "crai" else "bai"
   String read_cmd_val = select_first([read_files_command, ""])
+  Array[File] star_index_file_list = select_first([star_index_files, []])
+  Boolean has_star_index_files = length(star_index_file_list) > 0
+  String star_tar_path = if defined(star_index_tar) then "~{select_first([star_index_tar])}" else ""
 
   command <<<
     set -eo pipefail
 
-    mkdir -p inputs star_index_extracted
+    mkdir -p inputs
     ln -sf "~{reference_fasta}" "inputs/~{ref_name}"
     ln -sf "~{reference_fasta_fai}" "inputs/~{ref_name}.fai"
 
-    tar -xzf "~{star_index_tar}" -C star_index_extracted
-    if [[ -d star_index_extracted/star_index ]]; then
-      genome_dir="star_index_extracted/star_index"
-    else
-      shopt -s nullglob
-      top_entries=(star_index_extracted/*)
-      if [[ "${#top_entries[@]}" -eq 1 && -d "${top_entries[0]}" ]]; then
-        genome_dir="${top_entries[0]}"
+    if [[ "~{has_star_index_files}" == "true" ]]; then
+      mkdir -p star_index_staged
+      star_files=(~{sep(" ", quote(star_index_file_list))})
+      for idx_file in "${star_files[@]}"; do
+        ln -sf "${idx_file}" "star_index_staged/$(basename "${idx_file}")"
+      done
+      genome_dir="star_index_staged"
+    elif [[ -n "~{star_tar_path}" ]]; then
+      mkdir -p star_index_extracted
+      tar -xf "~{star_tar_path}" -C star_index_extracted
+      if [[ -d star_index_extracted/star_index ]]; then
+        genome_dir="star_index_extracted/star_index"
       else
-        genome_dir="star_index_extracted"
+        shopt -s nullglob
+        top_entries=(star_index_extracted/*)
+        if [[ "${#top_entries[@]}" -eq 1 && -d "${top_entries[0]}" ]]; then
+          genome_dir="${top_entries[0]}"
+        else
+          genome_dir="star_index_extracted"
+        fi
       fi
+    else
+      echo "ERROR: Either star_index_files or star_index_tar must be provided." >&2
+      exit 1
     fi
 
     reads_arr=(~{sep(" ", quote(reads))})

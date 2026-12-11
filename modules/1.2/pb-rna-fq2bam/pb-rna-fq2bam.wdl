@@ -19,7 +19,7 @@ task rna_fq2bam {
     input_sample_required: "reads:rna_sequence:fastq"
     input_sample_optional: "none"
     input_reference_required: "reference_fasta:dna_sequence:fasta,reference_fasta_fai:data_index:fai"
-    input_reference_optional: "genome_lib_dir:data_index:directory,star_index_tar:data_index:tar_format"
+    input_reference_optional: "genome_lib_dir:data_index:directory,star_index_files:data_index:binary_format,star_index_tar:data_index:tar_format"
     output_sample: "bam:nucleic_acid_sequence_alignment:bam|cram,bai:data_index:bai|crai,duplicate_metrics_file:quality_report:textual_format,chimeric_junction:sequence_features:textual_format,qc_metrics_dir:quality_report:directory"
     output_reference: "none"
   }
@@ -28,8 +28,9 @@ task rna_fq2bam {
     reads: "Input RNA-Seq FASTQ files (pairs of R1/R2 files for paired-end, or individual files when single_ended is true)"
     reference_fasta: "Reference genome FASTA file"
     reference_fasta_fai: "FASTA index (.fai) file corresponding to reference_fasta"
-    genome_lib_dir: "Optional native STAR genome index directory (provide either genome_lib_dir or star_index_tar)"
-    star_index_tar: "Optional compressed tarball containing the STAR genome index (e.g., from WILDS ww-star build_index); takes precedence if provided"
+    genome_lib_dir: "Optional native STAR genome index directory; takes precedence over star_index_files and star_index_tar"
+    star_index_files: "Optional array of pre-built local STAR genome index files (e.g., Genome, SA, SAindex, genomeParameters.txt, chr*.txt, sjdb*.tab); avoids tarball extraction and takes precedence over star_index_tar"
+    star_index_tar: "Optional compressed tarball containing the STAR genome index (e.g., from WILDS ww-star build_index); required unless genome_lib_dir or star_index_files is provided"
     output_prefix: "Prefix for output filenames"
     output_fmt: "Output alignment format ('bam' or 'cram')"
     single_ended: "Whether input reads are single-ended (uses --in-se-fq instead of --in-fq)"
@@ -49,6 +50,7 @@ task rna_fq2bam {
     File reference_fasta
     File reference_fasta_fai
     Directory? genome_lib_dir
+    Array[File]? star_index_files
     File? star_index_tar
     String output_prefix
     String output_fmt = "bam"
@@ -67,8 +69,10 @@ task rna_fq2bam {
   String ref_name = basename(reference_fasta)
   String index_ext = if output_fmt == "cram" then "crai" else "bai"
   String read_cmd_val = select_first([read_files_command, ""])
-  String star_tar_path = if defined(star_index_tar) then "~{star_index_tar}" else ""
-  String genome_dir_path = if defined(genome_lib_dir) then "~{genome_lib_dir}" else ""
+  String genome_dir_path = if defined(genome_lib_dir) then "~{select_first([genome_lib_dir])}" else ""
+  Array[File] star_index_file_list = select_first([star_index_files, []])
+  Boolean has_star_index_files = length(star_index_file_list) > 0
+  String star_tar_path = if defined(star_index_tar) then "~{select_first([star_index_tar])}" else ""
 
   command <<<
     set -eo pipefail
@@ -77,9 +81,18 @@ task rna_fq2bam {
     ln -sf "~{reference_fasta}" "inputs/~{ref_name}"
     ln -sf "~{reference_fasta_fai}" "inputs/~{ref_name}.fai"
 
-    if [[ -n "~{star_tar_path}" ]]; then
+    if [[ -n "~{genome_dir_path}" ]]; then
+      genome_dir="~{genome_dir_path}"
+    elif [[ "~{has_star_index_files}" == "true" ]]; then
+      mkdir -p star_index_staged
+      star_files=(~{sep(" ", quote(star_index_file_list))})
+      for idx_file in "${star_files[@]}"; do
+        ln -sf "${idx_file}" "star_index_staged/$(basename "${idx_file}")"
+      done
+      genome_dir="star_index_staged"
+    elif [[ -n "~{star_tar_path}" ]]; then
       mkdir -p star_index_extracted
-      tar -xzf "~{star_tar_path}" -C star_index_extracted
+      tar -xf "~{star_tar_path}" -C star_index_extracted
       if [[ -d star_index_extracted/star_index ]]; then
         genome_dir="star_index_extracted/star_index"
       else
@@ -91,10 +104,8 @@ task rna_fq2bam {
           genome_dir="star_index_extracted"
         fi
       fi
-    elif [[ -n "~{genome_dir_path}" ]]; then
-      genome_dir="~{genome_dir_path}"
     else
-      echo "ERROR: Either star_index_tar or genome_lib_dir must be provided." >&2
+      echo "ERROR: One of genome_lib_dir, star_index_files, or star_index_tar must be provided." >&2
       exit 1
     fi
 

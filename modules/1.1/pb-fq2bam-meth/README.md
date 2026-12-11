@@ -23,7 +23,8 @@ Runs `pbrun fq2bam_meth` on paired-end or single-ended BS-Seq FASTQ inputs.
 - `reads` (`Array[File]`): BS-Seq FASTQ files to align
 - `reference_fasta` (`File`): Reference genome FASTA file
 - `reference_fasta_fai` (`File?`): Optional reference genome FASTA index (`.fai`) file
-- `bwameth_index_tar` (`File`): Tarball containing bwa-meth index files (`.bwameth.c2t*`)
+- `bwameth_index_tar` (`File?`): Optional tarball containing bwa-meth index files (`.bwameth.c2t*`); required unless `bwameth_index_files` is provided
+- `bwameth_index_files` (`Array[File]?`): Optional array of pre-built local bwa-meth index files (`.bwameth.c2t*`); staged via zero-copy symlinks and takes precedence over `bwameth_index_tar`
 - `interval_file` (`Array[File]?`): Optional interval files restricting BQSR regions
 - `known_sites` (`Array[File]?`): Optional known variant sites VCF/VCF.GZ files for BQSR
 - `output_fmt` (`String`, default `"bam"`): Output format (`"bam"` or `"cram"`)

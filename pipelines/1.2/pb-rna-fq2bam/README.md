@@ -9,7 +9,7 @@ NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated RNA-Seq FASTQ-to-BA
 This pipeline automates end-to-end splice-aware RNA-Seq alignment and optional duplicate marking with native WDL 1.2 `Directory` support:
 
 1. **Conditional Reference Indexing (`samtools_faidx`)**: If `reference_fasta_fai` is omitted, automatically builds a `.fai` index from `reference_fasta`.
-2. **Conditional STAR Indexing (`ww_star.build_index`)**: If neither `star_index_tar` nor `genome_lib_dir` is provided, builds a STAR genome index tarball using `reference_fasta` and `reference_gtf`.
+2. **Conditional STAR Indexing (`ww_star.build_index`)**: If no pre-built STAR index (`genome_lib_dir`, `star_index_files`, or `star_index_tar`) is provided, builds a STAR genome index tarball using `reference_fasta` and `reference_gtf`.
 3. **RNA-Seq Alignment (`rna_fq2bam`)**: Aligns paired-end or single-end RNA-Seq FASTQ reads on GPU using `pbrun rna_fq2bam`, producing sorted BAM/CRAM, index, optional duplicate metrics, optional chimeric junctions, and optional QC metrics `Directory`.
 
 ## Pipeline Structure
@@ -33,9 +33,10 @@ This pipeline automates end-to-end splice-aware RNA-Seq alignment and optional d
 | `reads` | `Array[File]` | *(required)* | Input RNA-Seq FASTQ files (R1/R2 pairs or single-end files) |
 | `reference_fasta` | `File` | *(required)* | Reference genome FASTA file |
 | `reference_fasta_fai` | `File?` | `None` | Optional pre-built `.fai` index (built automatically if omitted) |
-| `reference_gtf` | `File?` | `None` | Reference GTF annotation file (required when neither `star_index_tar` nor `genome_lib_dir` is provided) |
+| `reference_gtf` | `File?` | `None` | Reference GTF annotation file (required when no pre-built STAR index is provided) |
 | `star_index_tar` | `File?` | `None` | Optional pre-built STAR genome index `.tar.gz` |
-| `genome_lib_dir` | `Directory?` | `None` | Optional pre-built native STAR genome index directory |
+| `star_index_files` | `Array[File]?` | `None` | Optional pre-built local STAR genome index files; avoids tarball extraction and takes precedence over `star_index_tar` |
+| `genome_lib_dir` | `Directory?` | `None` | Optional pre-built native STAR genome index directory; takes precedence over `star_index_files` and `star_index_tar` |
 | `output_prefix` | `String` | *(required)* | Prefix for output filenames |
 | `output_fmt` | `String` | `"bam"` | Output format (`"bam"` or `"cram"`) |
 | `single_ended` | `Boolean` | `false` | Set to `true` for single-end reads |
@@ -62,6 +63,8 @@ This pipeline automates end-to-end splice-aware RNA-Seq alignment and optional d
 | `duplicate_metrics_file` | `File?` | Duplicate metrics report when `duplicate_metrics = true` |
 | `chimeric_junction` | `File?` | `Chimeric.out.junction` file if chimeric output is enabled |
 | `qc_metrics_dir` | `Directory?` | QC metrics directory when `qc_metrics = true` |
+| `built_fasta_fai` | `File?` | Generated FASTA index (`.fai`) when `reference_fasta_fai` was omitted |
+| `built_star_index_tar` | `File?` | Generated STAR genome index tarball when no pre-built STAR index was provided |
 
 ## Usage
 

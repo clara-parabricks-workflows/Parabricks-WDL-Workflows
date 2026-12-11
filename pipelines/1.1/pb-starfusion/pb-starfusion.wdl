@@ -18,7 +18,10 @@ workflow pb_starfusion {
       duplicate_metrics_file: "Duplicate marking metrics file if duplicate_metrics is enabled",
       chimeric_junction: "Chimeric junction file (Chimeric.out.junction) fed into starfusion",
       qc_metrics_tar: "Compressed tarball of the QC metrics directory if qc_metrics is enabled",
-      out_dir_tar: "Compressed tarball containing the STAR-Fusion output directory and candidate fusion predictions"
+      out_dir_tar: "Compressed tarball containing the STAR-Fusion output directory and candidate fusion predictions",
+      built_fasta_fai: "FASTA index (.fai) file generated when reference_fasta_fai was omitted",
+      built_star_index_tar: "STAR genome index tarball generated when no pre-built STAR index (star_index_files or star_index_tar) was provided",
+      built_starfusion_genome_lib_tar: "CTAT/STAR-Fusion genome library tarball generated when starfusion_genome_lib_tar was omitted"
     }
   }
 
@@ -27,7 +30,8 @@ workflow pb_starfusion {
     reference_fasta: "Reference genome FASTA file"
     reference_fasta_fai: "Optional pre-built FASTA index (.fai) file; generated automatically via samtools faidx if omitted"
     reference_gtf: "Optional reference gene annotation GTF file (required when building STAR index or CTAT genome library)"
-    star_index_tar: "Optional pre-built STAR genome index tarball; built automatically via WILDS ww-star if omitted"
+    star_index_tar: "Optional pre-built STAR genome index tarball; built automatically via WILDS ww-star if neither star_index_files nor star_index_tar is provided"
+    star_index_files: "Optional array of pre-built local STAR genome index files; avoids tarball extraction and takes precedence over star_index_tar"
     starfusion_genome_lib_tar: "Optional pre-built CTAT/STAR-Fusion genome library tarball; built automatically via starfusion_build if omitted"
     fusion_annot_lib: "Optional CTAT fusion annotation library file (required when building CTAT genome library)"
     annot_filter_rule: "Optional STAR-Fusion annotation filter rule file (required when building CTAT genome library)"
@@ -61,6 +65,7 @@ workflow pb_starfusion {
     File? reference_fasta_fai
     File? reference_gtf
     File? star_index_tar
+    Array[File]? star_index_files
     File? starfusion_genome_lib_tar
     File? fusion_annot_lib
     File? annot_filter_rule
@@ -93,6 +98,9 @@ workflow pb_starfusion {
     String docker_image = "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1"
   }
 
+  Array[File] star_index_file_list = select_first([star_index_files, []])
+  Boolean has_prebuilt_star_index = length(star_index_file_list) > 0 || defined(star_index_tar)
+
   if (!defined(reference_fasta_fai)) {
     call samtools_faidx_mod.samtools_faidx {
       input:
@@ -100,7 +108,7 @@ workflow pb_starfusion {
     }
   }
 
-  if (!defined(star_index_tar)) {
+  if (!has_prebuilt_star_index) {
     call ww_star.build_index {
       input:
         reference_fasta = reference_fasta,
@@ -128,7 +136,7 @@ workflow pb_starfusion {
   }
 
   File resolved_reference_fasta_fai = select_first([reference_fasta_fai, samtools_faidx.fasta_fai])
-  File resolved_star_index_tar = select_first([star_index_tar, build_index.star_index_tar])
+  File? resolved_star_index_tar = if defined(star_index_tar) then star_index_tar else build_index.star_index_tar
   File resolved_starfusion_genome_lib_tar = select_first([starfusion_genome_lib_tar, starfusion_build.genome_lib_tar])
 
   call pb_rna_fq2bam_mod.rna_fq2bam {
@@ -137,6 +145,7 @@ workflow pb_starfusion {
       reference_fasta = reference_fasta,
       reference_fasta_fai = resolved_reference_fasta_fai,
       star_index_tar = resolved_star_index_tar,
+      star_index_files = star_index_files,
       output_prefix = output_prefix,
       output_fmt = output_fmt,
       single_ended = single_ended,
@@ -171,5 +180,8 @@ workflow pb_starfusion {
     File? chimeric_junction = rna_fq2bam.chimeric_junction
     File? qc_metrics_tar = rna_fq2bam.qc_metrics_tar
     File out_dir_tar = starfusion.out_dir_tar
+    File? built_fasta_fai = samtools_faidx.fasta_fai
+    File? built_star_index_tar = build_index.star_index_tar
+    File? built_starfusion_genome_lib_tar = starfusion_build.genome_lib_tar
   }
 }

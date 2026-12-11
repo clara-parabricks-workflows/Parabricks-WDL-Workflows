@@ -48,7 +48,7 @@ task starfusion {
     set -eo pipefail
 
     mkdir -p genome_lib_extracted
-    tar -xzf "~{genome_lib_tar}" -C genome_lib_extracted
+    tar -xf "~{genome_lib_tar}" -C genome_lib_extracted
     shopt -s nullglob
     top_entries=(genome_lib_extracted/*)
     if [[ "${#top_entries[@]}" -eq 1 && -d "${top_entries[0]}" ]]; then

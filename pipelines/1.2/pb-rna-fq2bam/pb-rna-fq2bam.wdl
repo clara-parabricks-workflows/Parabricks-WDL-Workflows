@@ -15,7 +15,9 @@ workflow pb_rna_fq2bam {
       bai: "Index file (.bai or .crai) for the aligned BAM or CRAM file",
       duplicate_metrics_file: "Duplicate marking metrics file if duplicate_metrics is enabled",
       chimeric_junction: "Chimeric junction file (Chimeric.out.junction) if chimeric alignment output is enabled",
-      qc_metrics_dir: "Directory containing QC metrics if qc_metrics is enabled"
+      qc_metrics_dir: "Directory containing QC metrics if qc_metrics is enabled",
+      built_fasta_fai: "FASTA index (.fai) file generated when reference_fasta_fai was omitted",
+      built_star_index_tar: "STAR genome index tarball generated when no pre-built STAR index (genome_lib_dir, star_index_files, or star_index_tar) was provided"
     }
   }
 
@@ -23,9 +25,10 @@ workflow pb_rna_fq2bam {
     reads: "Input RNA-Seq FASTQ files (pairs of R1/R2 files for paired-end, or individual files when single_ended is true)"
     reference_fasta: "Reference genome FASTA file"
     reference_fasta_fai: "Optional pre-built FASTA index (.fai) file; generated automatically via samtools faidx if omitted"
-    reference_gtf: "Optional reference gene annotation GTF file (required when neither star_index_tar nor genome_lib_dir is provided)"
-    star_index_tar: "Optional pre-built compressed tarball containing the STAR genome index; built automatically via WILDS ww-star if neither star_index_tar nor genome_lib_dir is provided"
-    genome_lib_dir: "Optional pre-built native STAR genome index directory"
+    reference_gtf: "Optional reference gene annotation GTF file (required when no pre-built STAR index is provided)"
+    star_index_tar: "Optional pre-built compressed tarball containing the STAR genome index; built automatically via WILDS ww-star if no pre-built STAR index is provided"
+    star_index_files: "Optional array of pre-built local STAR genome index files; avoids tarball extraction and takes precedence over star_index_tar"
+    genome_lib_dir: "Optional pre-built native STAR genome index directory; takes precedence over star_index_files and star_index_tar"
     output_prefix: "Prefix for output filenames"
     output_fmt: "Output alignment format ('bam' or 'cram')"
     single_ended: "Whether input reads are single-ended (uses --in-se-fq instead of --in-fq)"
@@ -51,6 +54,7 @@ workflow pb_rna_fq2bam {
     File? reference_fasta_fai
     File? reference_gtf
     File? star_index_tar
+    Array[File]? star_index_files
     Directory? genome_lib_dir
     String output_prefix
     String output_fmt = "bam"
@@ -71,13 +75,16 @@ workflow pb_rna_fq2bam {
     String docker_image = "nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1"
   }
 
+  Array[File] star_index_file_list = select_first([star_index_files, []])
+  Boolean has_prebuilt_star_index = defined(genome_lib_dir) || length(star_index_file_list) > 0 || defined(star_index_tar)
+
   if (!defined(reference_fasta_fai)) {
     call samtools_faidx_mod.samtools_faidx {
       reference_fasta = reference_fasta
     }
   }
 
-  if (!defined(star_index_tar) && !defined(genome_lib_dir)) {
+  if (!has_prebuilt_star_index) {
     call ww_star.build_index {
       reference_fasta = reference_fasta,
       reference_gtf = select_first([reference_gtf]),
@@ -97,6 +104,7 @@ workflow pb_rna_fq2bam {
     reference_fasta = reference_fasta,
     reference_fasta_fai = resolved_reference_fasta_fai,
     genome_lib_dir = genome_lib_dir,
+    star_index_files = star_index_files,
     star_index_tar = resolved_star_index_tar,
     output_prefix = output_prefix,
     output_fmt = output_fmt,
@@ -118,5 +126,7 @@ workflow pb_rna_fq2bam {
     File? duplicate_metrics_file = rna_fq2bam.duplicate_metrics_file
     File? chimeric_junction = rna_fq2bam.chimeric_junction
     Directory? qc_metrics_dir = rna_fq2bam.qc_metrics_dir
+    File? built_fasta_fai = samtools_faidx.fasta_fai
+    File? built_star_index_tar = build_index.star_index_tar
   }
 }

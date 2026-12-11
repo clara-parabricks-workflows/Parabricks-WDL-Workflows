@@ -9,8 +9,8 @@ NVIDIA Clara Parabricks WDL 1.2 pipeline for end-to-end RNA-Seq alignment (`pbru
 This pipeline orchestrates five modular steps, skipping any index-building step when pre-built index artifacts are supplied:
 
 1. **Conditional Reference Indexing (`samtools_faidx`)**: Builds `.fai` when `reference_fasta_fai` is omitted.
-2. **Conditional STAR Indexing (`ww_star.build_index`)**: Builds a STAR genome index tarball when neither `star_index_tar` nor `star_genome_lib_dir` is provided.
-3. **Conditional CTAT Genome Library Build (`starfusion_build`)**: Builds a CTAT/STAR-Fusion genome library `Directory` via `prep_genome_lib.pl` when `starfusion_genome_lib_dir` is omitted.
+2. **Conditional STAR Indexing (`ww_star.build_index`)**: Builds a STAR genome index tarball when no pre-built STAR index (`star_genome_lib_dir`, `star_index_files`, or `star_index_tar`) is provided.
+3. **Conditional CTAT Genome Library Build (`starfusion_build`)**: Builds a CTAT/STAR-Fusion genome library `Directory` via `prep_genome_lib.pl` when neither `starfusion_genome_lib_dir` nor `starfusion_genome_lib_tar` is provided.
 4. **RNA-Seq Alignment with Chimeric Junctions (`rna_fq2bam`)**: Aligns RNA-Seq FASTQ reads on GPU with chimeric junction detection enabled (`--out-chim-type Junctions --min-chim-segment 15`).
 5. **Fusion Detection (`starfusion`)**: Identifies candidate fusion transcripts from `Chimeric.out.junction` and outputs the STAR-Fusion results `Directory`.
 
@@ -39,8 +39,10 @@ This pipeline orchestrates five modular steps, skipping any index-building step 
 | `reference_fasta_fai` | `File?` | `None` | Optional pre-built `.fai` index |
 | `reference_gtf` | `File?` | `None` | Reference GTF (required when building STAR index or CTAT library) |
 | `star_index_tar` | `File?` | `None` | Optional pre-built STAR genome index `.tar.gz` |
-| `star_genome_lib_dir` | `Directory?` | `None` | Optional pre-built native STAR genome index directory |
-| `starfusion_genome_lib_dir` | `Directory?` | `None` | Optional pre-built CTAT genome library directory |
+| `star_index_files` | `Array[File]?` | `None` | Optional pre-built local STAR genome index files; avoids tarball extraction and takes precedence over `star_index_tar` |
+| `star_genome_lib_dir` | `Directory?` | `None` | Optional pre-built native STAR genome index directory; takes precedence over `star_index_files` and `star_index_tar` |
+| `starfusion_genome_lib_dir` | `Directory?` | `None` | Optional pre-built CTAT genome library directory; takes precedence over `starfusion_genome_lib_tar` |
+| `starfusion_genome_lib_tar` | `File?` | `None` | Optional pre-built CTAT genome library `.tar.gz` |
 | `fusion_annot_lib` | `File?` | `None` | CTAT fusion annotation library (required when building CTAT library) |
 | `annot_filter_rule` | `File?` | `None` | Annotation filter rule file (required when building CTAT library) |
 | `pfam_db` | `String` | `"current"` | Pfam database identifier for `prep_genome_lib.pl` |
@@ -75,6 +77,9 @@ This pipeline orchestrates five modular steps, skipping any index-building step 
 | `chimeric_junction` | `File?` | `Chimeric.out.junction` file used for fusion calling |
 | `qc_metrics_dir` | `Directory?` | QC metrics directory when enabled |
 | `out_dir` | `Directory` | Directory containing STAR-Fusion output predictions |
+| `built_fasta_fai` | `File?` | Generated FASTA index (`.fai`) when `reference_fasta_fai` was omitted |
+| `built_star_index_tar` | `File?` | Generated STAR genome index tarball when no pre-built STAR index was provided |
+| `built_starfusion_genome_lib_dir` | `Directory?` | Generated CTAT genome library directory when neither `starfusion_genome_lib_dir` nor `starfusion_genome_lib_tar` was provided |
 
 ## Usage
 
