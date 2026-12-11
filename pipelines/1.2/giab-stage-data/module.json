@@ -1,0 +1,33 @@
+{
+  "$schema": "https://raw.githubusercontent.com/openwdl/wdl/8199dd7e3f17322e827225d6e6bc886dac139207/modules/schemas/module.schema.json",
+  "name": "giab-stage-data",
+  "license": "Apache-2.0",
+  "authors": [
+    "Angel Pizarro <apizarro@nvidia.com>",
+    "NVIDIA Clara Parabricks Team"
+  ],
+  "description": "WDL 1.2 workflow to stage Genome in a Bottle (GIAB) GRCh38 reference and HG001 / HG008 FASTQ files from the public AWS S3 giab bucket to local disk and conditionally build FASTA (.fai) and BWA reference indices.",
+  "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",
+  "homepage": "https://docs.nvidia.com/clara/parabricks/",
+  "entrypoint": "giab-stage-data.wdl",
+  "readme": "README.md",
+  "tools": [
+    {
+      "name": "bwa",
+      "version": "0.7.17",
+      "license": "GPL-3.0-only",
+      "url": "https://github.com/lh3/bwa"
+    },
+    {
+      "name": "samtools",
+      "version": "1.19",
+      "license": "MIT",
+      "url": "https://www.htslib.org/"
+    }
+  ],
+  "dependencies": {
+    "samtools-faidx": {
+      "path": "../../../modules/1.2/samtools-faidx"
+    }
+  }
+}

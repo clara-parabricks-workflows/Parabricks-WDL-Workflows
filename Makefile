@@ -230,7 +230,7 @@ run: run_sprocket run_miniwdl run_cromwell ## Run all engines on testrun WDLs
 
 docs-preview: check_sprocket ## Build Sprocket HTML documentation locally in docs/
 	@python3 .github/scripts/make_preambles.py
-	@printf '%s\n' '# Exclude testrun WDLs from docs' 'modules/**/testrun.wdl' 'modules/**/testrun_hpc.wdl' 'pipelines/**/testrun.wdl' 'pipelines/**/testrun_hpc.wdl' > .sprocketignore
+	@printf '%s\n' '# Exclude testrun WDLs from docs' 'modules/**/testrun.wdl' 'modules/**/testrun_hpc.wdl' 'pipelines/**/testrun.wdl' 'pipelines/**/testrun_hpc.wdl' 'pipelines/**/testrun_giab.wdl' > .sprocketignore
 	@sprocket dev doc .
 	@python3 .github/scripts/postprocess_docs.py
 	@git checkout -- modules/ pipelines/ 2>/dev/null || true

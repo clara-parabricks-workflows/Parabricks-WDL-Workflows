@@ -25,8 +25,8 @@ task somatic {
     operation: "sequence_alignment,variant_calling"
     input_sample_required: "tumor_reads:dna_sequence:fastq"
     input_sample_optional: "normal_reads:dna_sequence:fastq"
-    input_reference_required: "reference_fasta:dna_sequence:fasta,reference_fasta_fai:data_index:fai,bwa_index_tar:data_index:tar_format"
-    input_reference_optional: "known_sites:variation_data:vcf,interval_file:genomic_feature:bed,mutect_germline_resource:variation_data:vcf,mutect_alleles:variation_data:vcf"
+    input_reference_required: "reference_fasta:dna_sequence:fasta,reference_fasta_fai:data_index:fai"
+    input_reference_optional: "bwa_index_tar:data_index:tar_format,bwa_index_files:data_index:binary_format,bwa_index_dir:data_index:directory,known_sites:variation_data:vcf,interval_file:genomic_feature:bed,mutect_germline_resource:variation_data:vcf,mutect_alleles:variation_data:vcf"
     output_sample: "tumor_bam:nucleic_acid_sequence_alignment:bam,tumor_bai:data_index:bai,normal_bam:nucleic_acid_sequence_alignment:bam,normal_bai:data_index:bai,vcf:variation_data:vcf,tumor_recal:quality_control_report:text_format,normal_recal:quality_control_report:text_format,qc_metrics_dir:quality_control_report:directory"
     output_reference: "none"
   }
@@ -36,7 +36,9 @@ task somatic {
     normal_reads: "Optional array of matched normal FASTQ files (R1/R2 pairs for paired-end, or one or more files for single-ended)."
     reference_fasta: "Reference genome FASTA file."
     reference_fasta_fai: "Reference genome FASTA index (.fai) file."
-    bwa_index_tar: "Tarball containing BWA index files (.amb, .ann, .bwt, .pac, .sa)."
+    bwa_index_tar: "Optional tarball containing BWA index files (.amb, .ann, .bwt, .pac, .sa); required unless bwa_index_dir or bwa_index_files is provided."
+    bwa_index_files: "Optional array of pre-built local BWA index files (.amb, .ann, .bwt, .pac, .sa); takes precedence over bwa_index_tar."
+    bwa_index_dir: "Optional directory containing pre-built local BWA index files (.amb, .ann, .bwt, .pac, .sa); takes precedence over bwa_index_files and bwa_index_tar."
     known_sites: "Optional array of known variant sites VCF/VCF.GZ files for Base Quality Score Recalibration (BQSR)."
     interval_file: "Optional array of interval files (.bed, .interval_list, .intervals, .list, .picard) restricting analysis regions."
     mutect_germline_resource: "Optional population VCF.GZ germline resource file containing allele fractions for Mutect2."
@@ -58,7 +60,9 @@ task somatic {
     Array[File]? normal_reads
     File reference_fasta
     File reference_fasta_fai
-    File bwa_index_tar
+    File? bwa_index_tar
+    Array[File]? bwa_index_files
+    Directory? bwa_index_dir
     Array[File]? known_sites
     Array[File]? interval_file
     File? mutect_germline_resource
@@ -77,6 +81,10 @@ task somatic {
 
   String extension_bam = output_fmt
   String extension_bam_index = if output_fmt == "cram" then "crai" else "bai"
+  Array[File] bwa_index_file_list = select_first([bwa_index_files, []])
+  Boolean has_bwa_index_files = length(bwa_index_file_list) > 0
+  String bwa_index_dir_str = if defined(bwa_index_dir) then "~{select_first([bwa_index_dir])}" else ""
+  String bwa_index_tar_str = if defined(bwa_index_tar) then "~{select_first([bwa_index_tar])}" else ""
   Array[File] normal_reads_files = select_first([normal_reads, []])
   Array[File] known_sites_files = select_first([known_sites, []])
   Array[File] interval_files = select_first([interval_file, []])
@@ -92,12 +100,26 @@ task somatic {
     ref_name="$(basename "~{reference_fasta}")"
     fai_name="$(basename "~{reference_fasta_fai}")"
 
-    # Extract BWA index tarball and stage index files alongside the reference FASTA in cwd
-    mkdir -p bwa_index_extracted
-    tar -xf "~{bwa_index_tar}" -C bwa_index_extracted
-    while IFS= read -r -d '' idx_file; do
-      mv -f "$idx_file" "./$(basename "$idx_file")"
-    done < <(find bwa_index_extracted -type f \( -name "*.amb" -o -name "*.ann" -o -name "*.bwt" -o -name "*.pac" -o -name "*.sa" \) -print0)
+    # Stage pre-built BWA index (directory, individual files, or tarball) alongside the reference FASTA in cwd
+    if [[ -n "~{bwa_index_dir_str}" ]]; then
+      while IFS= read -r -d '' idx_file; do
+        ln -sf "$idx_file" "./$(basename "$idx_file")"
+      done < <(find -L "~{bwa_index_dir_str}" -maxdepth 2 -type f \( -name "*.amb" -o -name "*.ann" -o -name "*.bwt" -o -name "*.pac" -o -name "*.sa" \) -print0)
+    elif [[ "~{has_bwa_index_files}" == "true" ]]; then
+      bwa_files=("~{sep('" "', bwa_index_file_list)}")
+      for idx_file in "${bwa_files[@]}"; do
+        ln -sf "$idx_file" "./$(basename "$idx_file")"
+      done
+    elif [[ -n "~{bwa_index_tar_str}" ]]; then
+      mkdir -p bwa_index_extracted
+      tar -xf "~{bwa_index_tar_str}" -C bwa_index_extracted
+      while IFS= read -r -d '' idx_file; do
+        mv -f "$idx_file" "./$(basename "$idx_file")"
+      done < <(find bwa_index_extracted -type f \( -name "*.amb" -o -name "*.ann" -o -name "*.bwt" -o -name "*.pac" -o -name "*.sa" \) -print0)
+    else
+      echo "ERROR: One of bwa_index_dir, bwa_index_files, or bwa_index_tar must be provided." >&2
+      exit 1
+    fi
 
     ln -sf "~{reference_fasta}" "./${ref_name}"
     ln -sf "~{reference_fasta_fai}" "./${fai_name}"

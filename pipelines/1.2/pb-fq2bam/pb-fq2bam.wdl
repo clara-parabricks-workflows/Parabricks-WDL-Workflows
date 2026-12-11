@@ -21,7 +21,7 @@ workflow pb_fq2bam {
       duplicate_metrics_file: "Optional duplicate metrics file generated when duplicate_metrics is true.",
       qc_metrics_dir: "Optional QC metrics directory generated when qc_metrics is true.",
       built_fasta_fai: "FASTA index (.fai) file generated when reference_fasta_fai was omitted.",
-      built_bwa_index_tar: "BWA index tarball generated when bwa_index_tar was omitted."
+      built_bwa_index_tar: "BWA index tarball generated when no pre-built BWA index (bwa_index_dir, bwa_index_files, or bwa_index_tar) was provided."
     }
   }
 
@@ -29,7 +29,9 @@ workflow pb_fq2bam {
     reads: "Array of FASTQ files to align (R1/R2 pairs for paired-end, or one or more files for single-ended)."
     reference_fasta: "Reference genome FASTA file."
     reference_fasta_fai: "Optional pre-built reference genome FASTA index (.fai) file; automatically built with samtools faidx if omitted."
-    bwa_index_tar: "Optional pre-built tarball containing BWA index files (.amb, .ann, .bwt, .pac, .sa); automatically built with WILDS ww-bwa if omitted."
+    bwa_index_tar: "Optional pre-built tarball containing BWA index files (.amb, .ann, .bwt, .pac, .sa); automatically built with WILDS ww-bwa if no pre-built BWA index is provided."
+    bwa_index_files: "Optional array of pre-built local BWA index files (.amb, .ann, .bwt, .pac, .sa); avoids tarball extraction and takes precedence over bwa_index_tar."
+    bwa_index_dir: "Optional directory containing pre-built local BWA index files (.amb, .ann, .bwt, .pac, .sa); avoids tarball extraction and takes precedence over bwa_index_files and bwa_index_tar."
     interval_file: "Optional array of interval files (.bed, .interval_list, .intervals, .list, .picard) restricting BQSR regions."
     known_sites: "Optional array of known variant sites VCF/VCF.GZ files for Base Quality Score Recalibration (BQSR)."
     output_fmt: "Output alignment format: 'bam' or 'cram' (default: 'bam')."
@@ -54,6 +56,8 @@ workflow pb_fq2bam {
     File reference_fasta
     File? reference_fasta_fai
     File? bwa_index_tar
+    Array[File]? bwa_index_files
+    Directory? bwa_index_dir
     Array[File]? interval_file
     Array[File]? known_sites
     String output_fmt = "bam"
@@ -73,6 +77,9 @@ workflow pb_fq2bam {
     Int faidx_memory_gb = 4
   }
 
+  Array[File] bwa_index_file_list = select_first([bwa_index_files, []])
+  Boolean has_prebuilt_bwa_index = defined(bwa_index_dir) || length(bwa_index_file_list) > 0 || defined(bwa_index_tar)
+
   if (!defined(reference_fasta_fai)) {
     call samtools_faidx_mod.samtools_faidx {
       reference_fasta = reference_fasta,
@@ -81,7 +88,7 @@ workflow pb_fq2bam {
     }
   }
 
-  if (!defined(bwa_index_tar)) {
+  if (!has_prebuilt_bwa_index) {
     call ww_bwa.bwa_index {
       reference_fasta = reference_fasta,
       cpu_cores = bwa_index_cpu_cores,
@@ -90,13 +97,15 @@ workflow pb_fq2bam {
   }
 
   File resolved_fasta_fai = select_first([reference_fasta_fai, samtools_faidx.fasta_fai])
-  File resolved_bwa_index_tar = select_first([bwa_index_tar, bwa_index.bwa_index_tar])
+  File? resolved_bwa_index_tar = if defined(bwa_index_tar) then bwa_index_tar else bwa_index.bwa_index_tar
 
   call pb_fq2bam_mod.fq2bam {
     reads = reads,
     reference_fasta = reference_fasta,
     reference_fasta_fai = resolved_fasta_fai,
     bwa_index_tar = resolved_bwa_index_tar,
+    bwa_index_files = bwa_index_files,
+    bwa_index_dir = bwa_index_dir,
     interval_file = interval_file,
     known_sites = known_sites,
     output_fmt = output_fmt,

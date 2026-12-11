@@ -1,0 +1,17 @@
+{
+  "giab_stage_data.reference_url": "https://giab.s3.amazonaws.com/release/references/GRCh38/GCA_000001405.15_GRCh38_no_alt_analysis_set.fasta.gz",
+  "giab_stage_data.reference_filename": "GCA_000001405.15_GRCh38_no_alt_analysis_set.fasta",
+  "giab_stage_data.build_bwa_index": true,
+  "giab_stage_data.stage_hg001": true,
+  "giab_stage_data.hg001_num_lanes": 1,
+  "giab_stage_data.hg001_shards_per_lane": 5,
+  "giab_stage_data.stage_hg008": true,
+  "giab_stage_data.hg008_tumor_lanes": 1,
+  "giab_stage_data.hg008_normal_lanes": 1,
+  "giab_stage_data.bwa_index_cpu_cores": 8,
+  "giab_stage_data.bwa_index_memory_gb": 32,
+  "giab_stage_data.faidx_cpu_cores": 2,
+  "giab_stage_data.faidx_memory_gb": 4,
+  "giab_stage_data.download_cpu_cores": 2,
+  "giab_stage_data.download_memory_gb": 4
+}

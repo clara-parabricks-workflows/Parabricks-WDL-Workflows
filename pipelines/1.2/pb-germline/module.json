@@ -41,6 +41,7 @@
     }
   },
   "exclude": [
-    "testrun_hpc.wdl"
+    "testrun_hpc.wdl",
+    "testrun_giab.wdl"
   ]
 }

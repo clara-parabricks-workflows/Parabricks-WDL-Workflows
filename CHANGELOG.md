@@ -8,7 +8,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Added
 
-- **Dual WDL 1.1 & WDL 1.2 repository layout** following [WILDS WDL Library](https://github.com/getwilds/wilds-wdl-library) conventions (`modules/{1.1,1.2}/` and `pipelines/{1.1,1.2}/`), each containing a WDL file, `module.json`, `README.md`, `testrun*.wdl`, and (for pipelines) `inputs.json` (102 directories total).
+- **Dual WDL 1.1 & WDL 1.2 repository layout** following [WILDS WDL Library](https://github.com/getwilds/wilds-wdl-library) conventions (`modules/{1.1,1.2}/` and `pipelines/{1.1,1.2}/`), each containing a WDL file, `module.json`, `README.md`, `testrun*.wdl`, and (for pipelines) `inputs.json` (104 directories total).
 - **29 NVIDIA Clara Parabricks v4.8.0 modules** (`nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1`) in both WDL 1.1 and WDL 1.2:
   - *FASTQ / BAM Processing (9)*: `pb-applybqsr`, `pb-bam2fq`, `pb-bamsort`, `pb-bqsr`, `pb-fq2bam`, `pb-fq2bam-meth`, `pb-giraffe`, `pb-markdup`, `pb-minimap2`.
   - *Variant Calling (13)*: `pb-deepsomatic`, `pb-deepvariant`, `pb-deepvariant-germline`, `pb-germline`, `pb-haplotypecaller`, `pb-mutectcaller`, `pb-ont-germline`, `pb-pacbio-germline`, `pb-pangenome-aware-deepvariant`, `pb-pangenome-germline`, `pb-postpon`, `pb-prepon`, `pb-somatic`.
@@ -18,6 +18,8 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - **4 local helper modules** (unprefixed) in WDL 1.1 and WDL 1.2: `samtools-faidx`, `bwameth-index`, `starfusion-build`, and `deepvariant-model-train` (aligned with [`Retraining_DeepVariant.ipynb`](https://github.com/clara-parabricks-workflows/deepvariant-retraining-notebook/blob/main/Retraining_DeepVariant.ipynb) and `dv_config.py`).
 - **16 end-to-end pipelines** in both WDL 1.1 and WDL 1.2 (32 total) with conditional reference index generation via local helpers and WILDS modules (`ww-bwa`, `ww-star`):
   - `pb-fq2bam`, `pb-fq2bam-meth`, `pb-deepvariant`, `pb-haplotypecaller`, `pb-mutectcaller`, `pb-minimap2`, `pb-rna-fq2bam`, `pb-starfusion`, `pb-deepvariant-train-prep`, `pb-deepvariant-train`, `pb-germline`, `pb-deepvariant-germline`, `pb-somatic`, `pb-pangenome-germline`, `pb-ont-germline`, `pb-pacbio-germline`.
+- **GIAB AWS S3 staging workflow (`giab-stage-data`)** in WDL 1.1 and WDL 1.2 (`pipelines/{1.1,1.2}/giab-stage-data/`) to stage the GIAB GRCh38 reference FASTA, HG001 (NA12878) germline FASTQs, and HG008 (tumor/matched normal) somatic FASTQs from `https://giab.s3.amazonaws.com/` to local disk and conditionally build `.fai` and BWA index files (plus WDL 1.2 `bwa_index_dir`).
+- **Large-scale GIAB GPU test workflows (`testrun_giab.wdl`)** in both WDL 1.1 and WDL 1.2 for `pb-germline` (GRCh38 + GIAB HG001) and `pb-somatic` (GRCh38 + GIAB HG008-T / HG008-N-D), accepting optional pre-staged local reference, index, and FASTQ inputs or auto-downloading from AWS S3 `giab`.
 - **Metadata, CI/CD, and documentation infrastructure**:
   - `sprocket.toml` with `deny_warnings = true` and Sprocket documentation settings.
   - `.dockstore.yml` registering all 70 tools and 32 workflows.
@@ -29,6 +31,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 ### Changed
 
 - Migrated all tasks and workflows from WDL 1.0 to WDL 1.1 (`runtime {}`) and WDL 1.2 (`requirements {}`, `hints {}`, native `Directory` I/O), replacing shared `RefStruct` imports with direct file inputs.
+- Updated BWA-based modules and pipelines (`pb-germline`, `pb-somatic`, `pb-fq2bam`, `pb-deepvariant-germline` × `{1.1, 1.2}`) to accept pre-built local BWA index files (`bwa_index_files`, plus `bwa_index_dir` in WDL 1.2) via zero-copy symlinks in addition to `bwa_index_tar`, automatically building missing `.fai` and BWA indices from `reference_fasta` only when omitted.
 - Rewrote `Makefile` with parameterized `VERSION`, `TYPE`, `NAME`, and `TARGET` targets for linting, execution (`sprocket`, `miniwdl`, `cromwell`), and documentation preview.
 - Updated `README.md`, `CONTRIBUTING.md`, and `.gitignore`.
 
@@ -53,10 +56,11 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Verified
 
-- `make lint` passed across all 102 module and pipeline directories on macOS, Ubuntu 24.04 ARM64 (`spark2.local`), and Ubuntu 24.04 x86_64 (`pb-wdl`).
+- `make lint` passed across all 104 module and pipeline directories on macOS, Ubuntu 24.04 ARM64 (`spark2.local`), and Ubuntu 24.04 x86_64 (`pb-wdl`).
 - End-to-end GPU/CPU execution verified on NVIDIA DGX Spark (GB10, CUDA 13.0, Ubuntu 24.04 `aarch64`):
   - **Sprocket 0.35.0**: 80/80 runs passed (28 modules × `{1.1, 1.2}` + 12 pipelines × `{1.1, 1.2}`).
   - **miniWDL 1.16.0**: 3/3 WDL 1.1 runs passed (`samtools-faidx`, `pb-bammetrics`, `pb-indexgvcf`).
   - **Cromwell 92**: WDL 1.1 Docker execution verified on `samtools-faidx`.
 - End-to-end GPU/CPU execution verified on `pb-wdl` (2× NVIDIA L40S, 64 vCPUs, Ubuntu 24.04 `x86_64`):
   - **Sprocket 0.35.0**: 32/32 pipeline runs passed (all 16 pipelines × `{1.1, 1.2}`, including `pb-deepvariant-train-prep`, `pb-deepvariant-train`, `pb-pangenome-germline`, and `pb-starfusion`) and 10/10 standalone DeepVariant training and pangenome module runs passed (`pb-make-examples`, `pb-shuffle`, `deepvariant-model-train`, `pb-giraffe`, `pb-pangenome-aware-deepvariant` × `{1.1, 1.2}`).
+  - **Large-scale GIAB GRCh38 runs (`Sprocket 0.35.0`)**: `giab-stage-data` (`1.1` & `1.2`) staged GRCh38 + BWA index + HG001 + HG008 from AWS S3 `giab`; `pb-germline/testrun_giab.wdl` (`1.1` & `1.2`) passed on HG001 (36.6M reads, 99.30% mapped, 1,347,713 germline variants; 3m43s on 2× L40S / 4m42s on 1× L40S); `pb-somatic/testrun_giab.wdl` (`1.1` & `1.2`) passed on HG008-T + HG008-N-D (246.2M tumor + 182.7M normal reads, 99.85%/99.84% mapped, 78,343 somatic variants; 20m58s on 2× L40S / 26m42s on 1× L40S).
