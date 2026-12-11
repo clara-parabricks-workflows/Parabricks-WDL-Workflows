@@ -84,8 +84,9 @@ Commit `07d6295` added zero-copy pre-built local index inputs (`bwameth_index_fi
 | `pipelines/1.1/pb-fq2bam-meth/testrun_hpc.wdl` | ✅ | 144s |
 | `pipelines/1.2/pb-fq2bam-meth/testrun_hpc.wdl` | ✅ | 51s |
 | `pipelines/1.1/pb-rna-fq2bam/testrun_hpc.wdl` | ✅ | 70s |
-| `pipelines/1.2/pb-rna-fq2bam/testrun_hpc.wdl` | ✅ | 65s |
+| `pipelines/1.2/pb-rna-fq2bam/testrun_hpc.wdl` | ✅ | 68s |
 | `pipelines/1.1/pb-starfusion/testrun_hpc.wdl` | ✅ | 2,891s *(includes Pfam/Dfam download + `prep_genome_lib.pl`)* |
+| `pipelines/1.2/pb-starfusion/testrun_hpc.wdl` | ✅ | 2,434s *(includes Pfam/Dfam download + `prep_genome_lib.pl`)* |
 
 > **Note on `arm64` auto-build without QEMU:** Running `testrun_hpc.wdl` with omitted indices on `spark1.local` (which does not have QEMU `binfmt_misc` registered) fails with `exec format error` in the `linux/amd64`-only index-building containers (`josousa/bwa-meth:0.2.7`, `community.wave.seqera.io/library/htslib_samtools_star_gawk:4de2f983041d42e6`, `community.wave.seqera.io/library/dfam_hmmer_minimap2_star-fusion:e285bb3eb373b9a7`). Supplying pre-built local indices bypasses those tasks and executes `pbrun` natively on `arm64`.
 
