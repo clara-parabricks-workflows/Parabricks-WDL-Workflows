@@ -3,7 +3,8 @@
   "name": "pb-pangenome-aware-deepvariant",
   "license": "Apache-2.0",
   "authors": [
-    "Gary Burnett <gburnett@nvidia.com>"
+    "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro <apizarro@nvidia.com>"
   ],
   "description": "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated Pangenome-aware DeepVariant germline variant calling using pbrun pangenome_aware_deepvariant.",
   "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",

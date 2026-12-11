@@ -3,7 +3,8 @@
   "name": "pb-minimap2",
   "license": "Apache-2.0",
   "authors": [
-    "Gary Burnett <gburnett@nvidia.com>"
+    "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro <apizarro@nvidia.com>"
   ],
   "description": "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated long-read alignment using pbrun minimap2.",
   "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",

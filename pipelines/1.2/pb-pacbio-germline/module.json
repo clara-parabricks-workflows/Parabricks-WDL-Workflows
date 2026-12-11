@@ -4,6 +4,7 @@
   "license": "Apache-2.0",
   "authors": [
     "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro <apizarro@nvidia.com>",
     "NVIDIA Clara Parabricks Team"
   ],
   "description": "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated PacBio HiFi long-read germline alignment and variant calling (minimap2 + DeepVariant) with conditional reference FASTA indexing.",

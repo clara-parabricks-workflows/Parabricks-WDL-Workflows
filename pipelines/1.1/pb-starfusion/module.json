@@ -4,6 +4,7 @@
   "license": "Apache-2.0",
   "authors": [
     "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro <apizarro@nvidia.com>",
     "NVIDIA Clara Parabricks Team"
   ],
   "description": "NVIDIA Clara Parabricks WDL 1.1 pipeline for GPU-accelerated RNA-Seq alignment and STAR-Fusion candidate fusion detection with conditional index and CTAT genome library building",

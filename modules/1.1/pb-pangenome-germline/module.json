@@ -3,7 +3,8 @@
   "name": "pb-pangenome-germline",
   "license": "Apache-2.0",
   "authors": [
-    "Gary Burnett <gburnett@nvidia.com>"
+    "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro <apizarro@nvidia.com>"
   ],
   "description": "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated end-to-end pangenome germline variant calling (Giraffe + Pangenome-aware DeepVariant) using pbrun pangenome_germline.",
   "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",

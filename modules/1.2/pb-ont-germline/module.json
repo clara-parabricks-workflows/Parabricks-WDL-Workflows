@@ -3,7 +3,8 @@
   "name": "pb-ont-germline",
   "license": "Apache-2.0",
   "authors": [
-    "Gary Burnett <gburnett@nvidia.com>"
+    "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro <apizarro@nvidia.com>"
   ],
   "description": "NVIDIA Clara Parabricks WDL 1.2 module for GPU-accelerated ONT long-read germline alignment and variant calling (minimap2 + DeepVariant) using pbrun ont_germline.",
   "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",

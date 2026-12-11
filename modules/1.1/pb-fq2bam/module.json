@@ -3,7 +3,8 @@
   "name": "pb-fq2bam",
   "license": "Apache-2.0",
   "authors": [
-    "Gary Burnett <gburnett@nvidia.com>"
+    "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro <apizarro@nvidia.com>"
   ],
   "description": "NVIDIA Clara Parabricks WDL 1.1 module for GPU-accelerated BWA-MEM alignment, sorting, duplicate marking, and optional BQSR using pbrun fq2bam.",
   "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",

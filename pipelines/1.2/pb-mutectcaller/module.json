@@ -4,6 +4,7 @@
   "license": "Apache-2.0",
   "authors": [
     "Gary Burnett <gburnett@nvidia.com>",
+    "Angel Pizarro <apizarro@nvidia.com>",
     "NVIDIA Clara Parabricks Team"
   ],
   "description": "NVIDIA Clara Parabricks WDL 1.2 pipeline for GPU-accelerated somatic variant calling with MutectCaller and conditional reference FASTA indexing",

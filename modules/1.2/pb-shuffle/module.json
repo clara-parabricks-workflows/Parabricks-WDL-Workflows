@@ -4,7 +4,7 @@
   "license": "Apache-2.0",
   "authors": [
     "Gary Burnett <gburnett@nvidia.com>",
-    "Angel Pizarro"
+    "Angel Pizarro <apizarro@nvidia.com>"
   ],
   "description": "WDL 1.2 module for NVIDIA Clara Parabricks GPU-accelerated DeepVariant training TFRecord shuffling (pbrun shuffle)",
   "repository": "https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows",
