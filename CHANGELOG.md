@@ -43,6 +43,9 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Added distinct tumor/normal `@RG` and `SM` tags in `pb-deepsomatic` test workflows (`1.1` & `1.2`) to satisfy DeepSomatic sample validation.
 - Filtered `path_cover_*` entries from `test_graph.paths` and supplied `--fragment-mean 300 --fragment-stdev 50` in `pb-giraffe` test workflows (`1.1` & `1.2`).
 - Removed the truncated `region = "1-1000000"` override in `pb-pangenome-aware-deepvariant` test workflows (`1.1` & `1.2`) so the reference `chr1` length matches `NA12878_chr1.bam`.
+- Added `--no-check-certificate` to `wget` in `getwilds/samtools:1.19` DeepVariant training test download tasks (`pb-make-examples`, `pb-shuffle`, `pb-deepvariant-train-prep`, and `pb-deepvariant-train`, `1.1` & `1.2`).
+- Updated `pb-shuffle` (`1.1` & `1.2`) to accept optional `example_info`, stage dereferenced TFRecords (`cp -L`) alongside `.example_info.json`, and write output shards into an explicit `shuffled/` subdirectory so `pbrun shuffle` does not delete outputs on exit; wired `example_info` in `pb-shuffle/testrun_hpc.wdl`, `pb-deepvariant-train-prep`, and `pb-deepvariant-train` (`1.1` & `1.2`).
+- Updated `deepvariant-model-train` (`1.1` & `1.2`, `model_train` and `model_eval`) to symlink `*example_info.json` inputs to `example_info.json` in `train_data/` and `eval_data/` as required by DeepVariant `train.py`.
 
 ### Removed
 
@@ -50,8 +53,10 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 
 ### Verified
 
-- `make lint` passed across all 102 module and pipeline directories on macOS and Ubuntu 24.04 ARM64 (`spark2.local`).
+- `make lint` passed across all 102 module and pipeline directories on macOS, Ubuntu 24.04 ARM64 (`spark2.local`), and Ubuntu 24.04 x86_64 (`pb-wdl`).
 - End-to-end GPU/CPU execution verified on NVIDIA DGX Spark (GB10, CUDA 13.0, Ubuntu 24.04 `aarch64`):
   - **Sprocket 0.35.0**: 80/80 runs passed (28 modules × `{1.1, 1.2}` + 12 pipelines × `{1.1, 1.2}`).
   - **miniWDL 1.16.0**: 3/3 WDL 1.1 runs passed (`samtools-faidx`, `pb-bammetrics`, `pb-indexgvcf`).
   - **Cromwell 92**: WDL 1.1 Docker execution verified on `samtools-faidx`.
+- End-to-end GPU/CPU execution verified on `pb-wdl` (2× NVIDIA L40S, 64 vCPUs, Ubuntu 24.04 `x86_64`):
+  - **Sprocket 0.35.0**: 32/32 pipeline runs passed (all 16 pipelines × `{1.1, 1.2}`, including `pb-deepvariant-train-prep`, `pb-deepvariant-train`, `pb-pangenome-germline`, and `pb-starfusion`) and 10/10 standalone DeepVariant training and pangenome module runs passed (`pb-make-examples`, `pb-shuffle`, `deepvariant-model-train`, `pb-giraffe`, `pb-pangenome-aware-deepvariant` × `{1.1, 1.2}`).

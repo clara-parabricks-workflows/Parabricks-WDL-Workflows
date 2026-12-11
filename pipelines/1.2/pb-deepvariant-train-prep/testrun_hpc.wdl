@@ -96,12 +96,12 @@ task download_deepvariant_testdata {
     set -eo pipefail
 
     base_url="https://storage.googleapis.com/deepvariant/quickstart-testdata"
-    wget -q "${base_url}/ucsc.hg19.chr20.unittest.fasta"
-    wget -q "${base_url}/NA12878_S1.chr20.10_10p1mb.bam"
-    wget -q "${base_url}/NA12878_S1.chr20.10_10p1mb.bam.bai"
-    wget -q "${base_url}/test_nist.b37_chr20_100kbp_at_10mb.vcf.gz"
-    wget -q "${base_url}/test_nist.b37_chr20_100kbp_at_10mb.vcf.gz.tbi"
-    wget -q "${base_url}/test_nist.b37_chr20_100kbp_at_10mb.bed"
+    wget -q --no-check-certificate "${base_url}/ucsc.hg19.chr20.unittest.fasta"
+    wget -q --no-check-certificate "${base_url}/NA12878_S1.chr20.10_10p1mb.bam"
+    wget -q --no-check-certificate "${base_url}/NA12878_S1.chr20.10_10p1mb.bam.bai"
+    wget -q --no-check-certificate "${base_url}/test_nist.b37_chr20_100kbp_at_10mb.vcf.gz"
+    wget -q --no-check-certificate "${base_url}/test_nist.b37_chr20_100kbp_at_10mb.vcf.gz.tbi"
+    wget -q --no-check-certificate "${base_url}/test_nist.b37_chr20_100kbp_at_10mb.bed"
   >>>
 
   output {

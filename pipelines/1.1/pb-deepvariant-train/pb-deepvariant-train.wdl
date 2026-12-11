@@ -177,6 +177,7 @@ workflow pb_deepvariant_train {
   call pb_shuffle.shuffle as shuffle_train_examples {
     input:
       tfrecords = make_train_examples.tfrecords,
+      example_info = make_train_examples.example_info,
       output_prefix = train_output_prefix,
       dataset_name = train_dataset_name,
       direct_num_workers = direct_num_workers,
@@ -217,6 +218,7 @@ workflow pb_deepvariant_train {
   call pb_shuffle.shuffle as shuffle_eval_examples {
     input:
       tfrecords = make_eval_examples.tfrecords,
+      example_info = make_eval_examples.example_info,
       output_prefix = eval_output_prefix,
       dataset_name = eval_dataset_name,
       direct_num_workers = direct_num_workers,

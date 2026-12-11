@@ -85,7 +85,11 @@ task model_train {
 
     train_files=(~{sep(" ", quote(train_tfrecords))})
     for f in "${train_files[@]}"; do
-      ln -sf "${f}" "train_data/$(basename "${f}")"
+      base_f=$(basename "${f}")
+      ln -sf "${f}" "train_data/${base_f}"
+      if [[ "${base_f}" == *example_info.json && "${base_f}" != "example_info.json" ]]; then
+        ln -sf "${f}" "train_data/example_info.json"
+      fi
     done
 
     train_cfg_out="${PWD}/train_data/train.dataset_config.pbtxt"
@@ -110,7 +114,11 @@ with open(cfg_out, "w", encoding="utf-8") as fh:
     if [[ ${#eval_files[@]} -gt 0 ]]; then
       mkdir -p eval_data
       for f in "${eval_files[@]}"; do
-        ln -sf "${f}" "eval_data/$(basename "${f}")"
+        base_f=$(basename "${f}")
+        ln -sf "${f}" "eval_data/${base_f}"
+        if [[ "${base_f}" == *example_info.json && "${base_f}" != "example_info.json" ]]; then
+          ln -sf "${f}" "eval_data/example_info.json"
+        fi
       done
       if [[ -n "${eval_cfg_in}" ]]; then
         eval_cfg_out="${PWD}/eval_data/eval.dataset_config.pbtxt"
@@ -378,7 +386,11 @@ task model_eval {
 
     eval_files=(~{sep(" ", quote(eval_tfrecords))})
     for f in "${eval_files[@]}"; do
-      ln -sf "${f}" "eval_data/$(basename "${f}")"
+      base_f=$(basename "${f}")
+      ln -sf "${f}" "eval_data/${base_f}"
+      if [[ "${base_f}" == *example_info.json && "${base_f}" != "example_info.json" ]]; then
+        ln -sf "${f}" "eval_data/example_info.json"
+      fi
     done
 
     eval_cfg_out="${PWD}/eval_data/eval.dataset_config.pbtxt"

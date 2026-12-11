@@ -19,7 +19,7 @@ task shuffle {
     species: "human,eukaryote"
     operation: "data_handling"
     input_sample_required: "tfrecords:sequence_features:tfrecord"
-    input_sample_optional: "none"
+    input_sample_optional: "example_info:data_metadata:json"
     input_reference_required: "none"
     input_reference_optional: "none"
     output_sample: "shuffled_tfrecords:sequence_features:tfrecord,dataset_config_pbtxt:data_metadata:textual_format"
@@ -28,6 +28,7 @@ task shuffle {
 
   parameter_meta {
     tfrecords: "Array of labeled gzip-compressed TFRecord shard files produced by pbrun make_examples"
+    example_info: "Optional example_info.json metadata file produced alongside the TFRecord shards by pbrun make_examples"
     output_prefix: "Prefix for output shuffled TFRecord shards and dataset_config.pbtxt file"
     dataset_name: "Name of the dataset recorded in the output DeepVariantDatasetConfig pbtxt"
     direct_num_workers: "Number of writer threads for shuffling and writing TFRecord shards"
@@ -41,6 +42,7 @@ task shuffle {
 
   input {
     Array[File] tfrecords
+    File? example_info
     String output_prefix
     String dataset_name
     Int direct_num_workers = 4
@@ -52,6 +54,8 @@ task shuffle {
     String docker_image = "nvcr.io/nvidia/clara/deepvariant_train:4.3.2-1"
   }
 
+  String example_info_path = if defined(example_info) then "~{example_info}" else ""
+
   command <<<
     set -eo pipefail
 
@@ -60,7 +64,10 @@ task shuffle {
     while IFS= read -r tfrecord; do
       if [[ -n "$tfrecord" ]]; then
         staged_path="input_tfrecords/$(basename "$tfrecord")"
-        ln -sf "$tfrecord" "$staged_path"
+        cp -L "$tfrecord" "$staged_path"
+        if [[ -n "~{example_info_path}" ]]; then
+          cp -L "~{example_info_path}" "${staged_path}.example_info.json"
+        fi
         staged_tfrecords+=("$staged_path")
       fi
     done < "~{write_lines(tfrecords)}"
@@ -70,10 +77,12 @@ task shuffle {
       exit 1
     fi
 
+    mkdir -p shuffled
+
     cmd=(
       pbrun shuffle
       --input-pattern-list "${staged_tfrecords[@]}"
-      --output-pattern-prefix "~{output_prefix}.shuffled"
+      --output-pattern-prefix "$(pwd)/shuffled/~{output_prefix}.shuffled"
       --output-dataset-config-pbtxt "~{output_prefix}.dataset_config.pbtxt"
       --output-dataset-name "~{dataset_name}"
       --direct-num-workers "~{direct_num_workers}"
@@ -92,7 +101,7 @@ task shuffle {
   >>>
 
   output {
-    Array[File] shuffled_tfrecords = glob("~{output_prefix}.shuffled*.gz")
+    Array[File] shuffled_tfrecords = glob("shuffled/~{output_prefix}.shuffled*.gz")
     File dataset_config_pbtxt = "~{output_prefix}.dataset_config.pbtxt"
   }
 
