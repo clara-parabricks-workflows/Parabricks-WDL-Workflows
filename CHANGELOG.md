@@ -33,7 +33,7 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/).
 - Migrated all tasks and workflows from WDL 1.0 to WDL 1.1 (`runtime {}`) and WDL 1.2 (`requirements {}`, `hints {}`, native `Directory` I/O), replacing shared `RefStruct` imports with direct file inputs.
 - Updated BWA-based modules and pipelines (`pb-germline`, `pb-somatic`, `pb-fq2bam`, `pb-deepvariant-germline` × `{1.1, 1.2}`) to accept pre-built local BWA index files (`bwa_index_files`, plus `bwa_index_dir` in WDL 1.2) via zero-copy symlinks in addition to `bwa_index_tar`, automatically building missing `.fai` and BWA indices from `reference_fasta` only when omitted.
 - Rewrote `Makefile` with parameterized `VERSION`, `TYPE`, `NAME`, and `TARGET` targets for linting, execution (`sprocket`, `miniwdl`, `cromwell`), and documentation preview.
-- Updated `README.md`, `CONTRIBUTING.md`, and `.gitignore`.
+- Updated `README.md` (including `Running Genome-in-a-Bottle tests on germline and somatic pipelines` and `giab-stage-data` in the pipeline catalog), per-pipeline READMEs (`pipelines/{1.1,1.2}/{giab-stage-data,pb-germline,pb-somatic}/README.md`), `CONTRIBUTING.md`, and `.gitignore`.
 
 ### Fixed
 

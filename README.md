@@ -10,8 +10,8 @@ Parabricks-WDL-Workflows/
 │   ├── 1.1/                  # WDL 1.1 modules (31 Parabricks pb-* + 4 local helpers)
 │   └── 1.2/                  # WDL 1.2 modules (31 Parabricks pb-* + 4 local helpers)
 ├── pipelines/
-│   ├── 1.1/                  # WDL 1.1 end-to-end pipelines (16 pb-* workflows)
-│   └── 1.2/                  # WDL 1.2 end-to-end pipelines (16 pb-* workflows)
+│   ├── 1.1/                  # WDL 1.1 end-to-end pipelines (16 pb-* + giab-stage-data)
+│   └── 1.2/                  # WDL 1.2 end-to-end pipelines (16 pb-* + giab-stage-data)
 ├── .github/
 │   ├── scripts/              # module.json validator & Sprocket doc helpers
 │   └── workflows/            # CI linting and documentation build workflows
@@ -100,12 +100,13 @@ Parabricks-WDL-Workflows/
 | `starfusion-build` | `trinityctat/starfusion:1.13.0` | Build a CTAT genome resource library for STAR-Fusion |
 | `deepvariant-model-train` | `google/deepvariant:1.6.1-gpu` | Run DeepVariant `model_train` and `model_eval` |
 
-## Pipeline Catalog (16 Workflows)
+## Pipeline Catalog (17 Workflows)
 
-Every pipeline accepts pre-built indexes as optional inputs (`File?` / `Directory?`) and conditionally runs index-building tasks only when an index is omitted.
+Every pipeline accepts pre-built indexes as optional inputs (`File?` / `Array[File]?` / `Directory?`) and conditionally runs index-building tasks only when an index is omitted.
 
 | Pipeline | Complexity | Description |
 | --- | --- | --- |
+| `giab-stage-data` | Basic | Stage GIAB GRCh38 reference, HG001, and HG008 FASTQs from AWS S3 `giab` and conditionally build `.fai` and local BWA indices |
 | `pb-fq2bam` | Basic | FASTQ-to-BAM alignment (`ww-bwa` + `samtools-faidx` + `pb-fq2bam`) |
 | `pb-fq2bam-meth` | Basic | Methylation FASTQ-to-BAM (`bwameth-index` + `samtools-faidx` + `pb-fq2bam-meth`) |
 | `pb-deepvariant` | Basic | Germline calling with DeepVariant (`samtools-faidx` + `pb-deepvariant`) |
@@ -158,6 +159,49 @@ make run_sprocket VERSION=1.2 TYPE=pipelines NAME=pb-fq2bam TARGET=hpc
 make run_miniwdl VERSION=1.1 TYPE=pipelines NAME=pb-deepvariant TARGET=hpc
 make run_cromwell VERSION=1.1 TYPE=pipelines NAME=pb-deepvariant TARGET=hpc
 ```
+
+## Running Genome-in-a-Bottle tests on germline and somatic pipelines
+
+Large-scale full-genome GPU tests (`testrun_giab.wdl`) are provided in both **WDL 1.1** and **WDL 1.2** for [`pb-germline`](pipelines/1.2/pb-germline/README.md) (**GIAB HG001 / NA12878**) and [`pb-somatic`](pipelines/1.2/pb-somatic/README.md) (**GIAB HG008-T tumor + HG008-N-D matched normal**) against the GIAB **GRCh38** reference (`GCA_000001405.15_GRCh38_no_alt_analysis_set.fasta`) hosted in the public AWS S3 `giab` bucket (`https://giab.s3.amazonaws.com/`).
+
+### 1. Stage GIAB Data and Build Reference Indices Once (`giab-stage-data`)
+
+Running [`giab-stage-data`](pipelines/1.2/giab-stage-data/README.md) first downloads the GRCh38 FASTA and paired-end FASTQs to disk and builds `.fai` and local BWA index files (`.amb`, `.ann`, `.bwt`, `.pac`, `.sa`, plus a WDL 1.2 `bwa_index_dir` `Directory`) once without tarball packaging overhead (~40–45 min for GRCh38 `bwa index`; ~42 GB staged with default 1-lane settings):
+
+```bash
+# Stage GRCh38 reference, build .fai + BWA index, and download 1 lane each of HG001 and HG008
+sprocket run pipelines/1.2/giab-stage-data/giab-stage-data.wdl \
+  @pipelines/1.2/giab-stage-data/inputs.json
+```
+
+The WDL 1.2 staging workflow outputs both `bwa_index_files` (usable in WDL 1.1 and WDL 1.2) and `bwa_index_dir` (usable in WDL 1.2). You can also run `pipelines/1.1/giab-stage-data/giab-stage-data.wdl` directly, stage only one sample (`giab_stage_data.stage_hg008=false` or `giab_stage_data.stage_hg001=false`), or pass existing local reference/index files (`existing_reference_fasta`, `existing_reference_fasta_fai`, `existing_bwa_index_files` / `existing_bwa_index_dir`) to skip redundant work.
+
+### 2. Run `pb-germline` (HG001) and `pb-somatic` (HG008) GIAB Tests
+
+Pass the staged paths from `giab_stage_data`'s `outputs.json` into `testrun_giab.wdl` via an inputs JSON file. Providing local `reference_fasta`, `reference_fasta_fai`, and `bwa_index_dir` (WDL 1.2) or `bwa_index_files` (WDL 1.1 / 1.2) skips all downloads and reference indexing:
+
+```bash
+# WDL 1.2 (defaults to num_gpus=2 via hints { gpu })
+sprocket run pipelines/1.2/pb-germline/testrun_giab.wdl @giab_germline_1.2.json
+sprocket run pipelines/1.2/pb-somatic/testrun_giab.wdl  @giab_somatic_1.2.json
+
+# WDL 1.1 (defaults to num_gpus=1 since WDL 1.1 runtime.gpu is boolean)
+sprocket run pipelines/1.1/pb-germline/testrun_giab.wdl @giab_germline_1.1.json
+sprocket run pipelines/1.1/pb-somatic/testrun_giab.wdl  @giab_somatic_1.1.json
+```
+
+Alternatively, you can invoke `testrun_giab.wdl` standalone without pre-staging:
+
+```bash
+sprocket run pipelines/1.2/pb-germline/testrun_giab.wdl
+sprocket run pipelines/1.2/pb-somatic/testrun_giab.wdl
+```
+
+When inputs are omitted, `testrun_giab.wdl` automatically downloads GRCh38 and the FASTQs from AWS S3 `giab`, and the underlying pipeline automatically builds any missing `.fai` or BWA index from `reference_fasta`. See the per-pipeline READMEs for full input JSON examples and lane/resource override options:
+
+- `pipelines/{1.1,1.2}/giab-stage-data/README.md`
+- `pipelines/{1.1,1.2}/pb-germline/README.md`
+- `pipelines/{1.1,1.2}/pb-somatic/README.md`
 
 ### Building Documentation
 

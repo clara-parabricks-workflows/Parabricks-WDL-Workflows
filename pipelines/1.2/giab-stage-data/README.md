@@ -16,4 +16,6 @@ Stage the GRCh38 reference, build `.fai` and BWA index files, and download 1 lan
 sprocket run pipelines/1.2/giab-stage-data/giab-stage-data.wdl @pipelines/1.2/giab-stage-data/inputs.json
 ```
 
-Pass the staged outputs directly into `pb-germline`, `pb-somatic`, or their `testrun_giab.wdl` workflows using `reference_fasta`, `reference_fasta_fai`, and `bwa_index_dir` (or `bwa_index_files`) to skip re-downloading and re-indexing.
+To stage only one dataset, set `giab_stage_data.stage_hg008=false` (germline only) or `giab_stage_data.stage_hg001=false` (somatic only). If you already have a local reference FASTA or indices on disk, pass `existing_reference_fasta`, `existing_reference_fasta_fai`, and/or `existing_bwa_index_dir` (`existing_bwa_index_files`) to skip redundant downloads and index builds.
+
+Pass the paths written in `outputs.json` (`reference_fasta`, `reference_fasta_fai`, `bwa_index_dir` or `bwa_index_files`, and `hg001_reads` / `hg008_tumor_reads` / `hg008_normal_reads`) into [`pb-germline`](../pb-germline/README.md) or [`pb-somatic`](../pb-somatic/README.md) (or their `testrun_giab.wdl` workflows) to skip re-downloading and re-indexing.
