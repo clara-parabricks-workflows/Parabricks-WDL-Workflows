@@ -1,6 +1,6 @@
 version 1.2
 
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
+import "../../../wilds-wdl-library/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
 import "./pb-fq2bam-meth.wdl" as pb_fq2bam_meth
 
 workflow pb_fq2bam_meth_example {

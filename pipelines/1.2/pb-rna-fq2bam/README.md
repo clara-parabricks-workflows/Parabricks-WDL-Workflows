@@ -22,7 +22,7 @@ This pipeline automates end-to-end splice-aware RNA-Seq alignment and optional d
 
 ## Dependencies
 
-- WILDS module `ww-star` (`https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-star/ww-star.wdl`)
+- Local WILDS submodule `../../../wilds-wdl-library/modules/ww-star/ww-star.wdl` (`wilds-wdl-library` `v0.3.0`)
 - Local module `../../../modules/1.2/samtools-faidx/samtools-faidx.wdl`
 - Local module `../../../modules/1.2/pb-rna-fq2bam/pb-rna-fq2bam.wdl`
 

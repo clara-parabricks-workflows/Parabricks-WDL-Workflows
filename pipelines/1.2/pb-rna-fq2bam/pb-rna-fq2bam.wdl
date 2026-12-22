@@ -1,6 +1,6 @@
 version 1.2
 
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-star/ww-star.wdl" as ww_star
+import "../../../wilds-wdl-library/modules/ww-star/ww-star.wdl" as ww_star
 import "../../../modules/1.2/pb-rna-fq2bam/pb-rna-fq2bam.wdl" as pb_rna_fq2bam_mod
 import "../../../modules/1.2/samtools-faidx/samtools-faidx.wdl" as samtools_faidx_mod
 

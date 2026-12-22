@@ -12,9 +12,11 @@ Parabricks-WDL-Workflows/
 ├── pipelines/
 │   ├── 1.1/                  # WDL 1.1 end-to-end pipelines (16 pb-* + giab-stage-data)
 │   └── 1.2/                  # WDL 1.2 end-to-end pipelines (16 pb-* + giab-stage-data)
+├── wilds-wdl-library/        # Git submodule (pinned to v0.3.0) for local WILDS WDL imports
 ├── .github/
 │   ├── scripts/              # module.json validator & Sprocket doc helpers
 │   └── workflows/            # CI linting and documentation build workflows
+├── .gitmodules               # Git submodule configuration (getwilds/wilds-wdl-library @ v0.3.0)
 ├── sprocket.toml             # Sprocket linter and documentation config
 ├── Makefile                  # Lint, test, and docs targets
 ├── .dockstore.yml            # Dockstore tool & workflow registrations
@@ -22,7 +24,7 @@ Parabricks-WDL-Workflows/
 ```
 
 - **Parabricks modules** use the `pb-` prefix (`pb-fq2bam`, `pb-deepvariant`, etc.) and pin `nvcr.io/nvidia/clara/clara-parabricks:4.8.0-1` (or `nvcr.io/nvidia/clara/deepvariant_train:4.3.2-1` for accelerated DeepVariant training preprocessing).
-- **Local non-Parabricks helper modules** omit the `pb-` prefix (`samtools-faidx`, `bwameth-index`, `starfusion-build`, `deepvariant-model-train`) and complement reusable modules imported from [WILDS WDL Library](https://github.com/getwilds/wilds-wdl-library) (`ww-bwa`, `ww-star`, `ww-testdata`).
+- **Local non-Parabricks helper modules** omit the `pb-` prefix (`samtools-faidx`, `bwameth-index`, `starfusion-build`, `deepvariant-model-train`) and complement reusable modules imported locally from the pinned [WILDS WDL Library](https://github.com/getwilds/wilds-wdl-library) (`v0.3.0`) git submodule (`wilds-wdl-library/modules/ww-bwa`, `ww-star`, `ww-testdata`). No remote HTTP/HTTPS WDL imports are used.
 - **Direct reference inputs**: All modules accept reference files directly (`reference_fasta`, `reference_fasta_fai`, `bwa_index_tar`, etc.) with no shared structs or cross-module imports.
 
 ## WDL 1.1 vs. WDL 1.2
@@ -125,6 +127,22 @@ Every pipeline accepts pre-built indexes as optional inputs (`File?` / `Array[Fi
 | `pb-deepvariant-train` | Intermediate | End-to-end DeepVariant custom model training & evaluation (`pb-make-examples` + `pb-shuffle` + `deepvariant-model-train`) |
 
 ## Quick Start
+
+### Initialize Git Submodule (Required)
+
+> **Important:** All WILDS WDL Library dependencies (`ww-bwa`, `ww-star`, `ww-testdata`) are imported locally from the `wilds-wdl-library` git submodule (pinned to tag `v0.3.0`) rather than fetched from remote URLs. **You must initialize the git submodule before running or linting any workflow.**
+
+Clone the repository with submodules:
+
+```bash
+git clone --recurse-submodules https://github.com/clara-parabricks-workflows/Parabricks-WDL-Workflows.git
+```
+
+Or, if you have already cloned the repository without `--recurse-submodules`:
+
+```bash
+git submodule update --init --recursive
+```
 
 ### Prerequisites
 

@@ -1,6 +1,6 @@
 version 1.1
 
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
+import "../../../wilds-wdl-library/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
 import "./pb-genotypegvcf.wdl" as pb_genotypegvcf
 
 workflow genotypegvcf_example {

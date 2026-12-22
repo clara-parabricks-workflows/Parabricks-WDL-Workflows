@@ -38,6 +38,9 @@
     },
     "pb-deepvariant-germline": {
       "path": "../../../modules/1.2/pb-deepvariant-germline"
+    },
+    "ww-bwa": {
+      "path": "../../../wilds-wdl-library/modules/ww-bwa"
     }
   },
   "exclude": [

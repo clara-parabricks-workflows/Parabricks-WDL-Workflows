@@ -1,7 +1,7 @@
 version 1.1
 
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-bwa/ww-bwa.wdl" as ww_bwa
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
+import "../../../wilds-wdl-library/modules/ww-bwa/ww-bwa.wdl" as ww_bwa
+import "../../../wilds-wdl-library/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
 import "./pb-germline.wdl" as pb_germline
 
 workflow pb_germline_example {

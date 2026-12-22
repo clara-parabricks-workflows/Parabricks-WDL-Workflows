@@ -39,6 +39,12 @@ Issues are open to the public for bug reports, feature requests, and questions. 
 
 ### Validation Before Submitting
 
+Ensure the `wilds-wdl-library` git submodule (`v0.3.0`) is initialized before running any linter or workflow:
+
+```bash
+git submodule update --init --recursive
+```
+
 Run the full validation suite before opening a PR:
 
 ```bash

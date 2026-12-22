@@ -38,6 +38,9 @@
     },
     "pb-fq2bam": {
       "path": "../../../modules/1.1/pb-fq2bam"
+    },
+    "ww-bwa": {
+      "path": "../../../wilds-wdl-library/modules/ww-bwa"
     }
   },
   "exclude": [

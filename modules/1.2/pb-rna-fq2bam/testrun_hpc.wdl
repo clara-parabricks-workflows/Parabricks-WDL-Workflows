@@ -1,7 +1,7 @@
 version 1.2
 
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-star/ww-star.wdl" as ww_star
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
+import "../../../wilds-wdl-library/modules/ww-star/ww-star.wdl" as ww_star
+import "../../../wilds-wdl-library/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
 import "./pb-rna-fq2bam.wdl" as pb_rna_fq2bam
 
 workflow rna_fq2bam_example {

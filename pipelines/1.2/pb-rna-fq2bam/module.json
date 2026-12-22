@@ -38,6 +38,9 @@
     },
     "pb-rna-fq2bam": {
       "path": "../../../modules/1.2/pb-rna-fq2bam"
+    },
+    "ww-star": {
+      "path": "../../../wilds-wdl-library/modules/ww-star"
     }
   },
   "exclude": [

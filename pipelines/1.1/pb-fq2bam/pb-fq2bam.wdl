@@ -4,7 +4,7 @@
 
 version 1.1
 
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-bwa/ww-bwa.wdl" as ww_bwa
+import "../../../wilds-wdl-library/modules/ww-bwa/ww-bwa.wdl" as ww_bwa
 import "../../../modules/1.1/pb-fq2bam/pb-fq2bam.wdl" as pb_fq2bam_mod
 import "../../../modules/1.1/samtools-faidx/samtools-faidx.wdl" as samtools_faidx_mod
 

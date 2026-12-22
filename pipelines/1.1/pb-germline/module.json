@@ -38,6 +38,9 @@
     },
     "pb-germline": {
       "path": "../../../modules/1.1/pb-germline"
+    },
+    "ww-bwa": {
+      "path": "../../../wilds-wdl-library/modules/ww-bwa"
     }
   },
   "exclude": [

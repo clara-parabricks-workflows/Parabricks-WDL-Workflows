@@ -11,6 +11,7 @@ Guidance for AI agents using this repository to run NVIDIA Clara Parabricks WDL 
 - `pipelines/{1.1,1.2}/` — 17 end-to-end workflows per WDL version:
   - 16 `pb-*` analysis/training pipelines with conditional reference index generation
   - `giab-stage-data` — stages GIAB GRCh38, HG001, and HG008 from AWS S3 (`https://giab.s3.amazonaws.com/`) and conditionally builds `.fai` and local BWA indices
+- `wilds-wdl-library/` — git submodule pinned to [`getwilds/wilds-wdl-library`](https://github.com/getwilds/wilds-wdl-library) tag `v0.3.0` providing local `ww-bwa`, `ww-star`, and `ww-testdata` WDL modules (no remote HTTP/HTTPS imports are used).
 - Every module/pipeline directory contains `<name>.wdl`, `module.json`, `README.md`, `testrun*.wdl` (where applicable), and `inputs.json` (for pipelines).
 
 ### WDL 1.1 vs. WDL 1.2
@@ -28,6 +29,14 @@ Prefer **WDL 1.2** on Sprocket when multi-GPU or `Directory` I/O is desired; use
 ---
 
 ## Running Existing Pipelines
+
+### Submodule Prerequisite (Required)
+
+Before running or linting any workflow, ensure the `wilds-wdl-library` git submodule (`v0.3.0`) is initialized:
+
+```bash
+git submodule update --init --recursive
+```
 
 ### Basic Execution (Sprocket >= 0.35.0)
 
@@ -67,13 +76,13 @@ make run_cromwell VERSION=1.1 TYPE=pipelines NAME=pb-germline TARGET=hpc
 
 ## Composing New Pipelines from Modules
 
-1. **Import modules directly by relative path** (no shared structs; all modules accept flat `File` / `Array[File]` / `Directory` inputs):
+1. **Import modules directly by relative path** (no shared structs; no remote HTTP/HTTPS imports; all modules accept flat `File` / `Array[File]` / `Directory` inputs):
    ```wdl
    import "../../../modules/1.2/samtools-faidx/samtools-faidx.wdl" as samtools_faidx_mod
    import "../../../modules/1.2/pb-fq2bam/pb-fq2bam.wdl" as pb_fq2bam_mod
    import "../../../modules/1.2/pb-deepvariant/pb-deepvariant.wdl" as pb_deepvariant_mod
    ```
-   External WILDS modules (`ww-bwa`, `ww-star`, `ww-testdata`) may be imported via raw GitHub URLs from `getwilds/wilds-wdl-library`.
+   WILDS modules (`ww-bwa`, `ww-star`, `ww-testdata`) must be imported locally by relative path from the `wilds-wdl-library/` git submodule (pinned to `v0.3.0`), e.g. `../../../wilds-wdl-library/modules/ww-bwa/ww-bwa.wdl`.
 2. **Mirror both versions**: Unless asked otherwise, implement new pipelines/modules under both `1.1/` and `1.2/` with matching inputs/outputs (adapting `runtime` vs `requirements`/`hints`, `File` `.tar.gz` vs `Directory`, and `input:` call syntax).
 3. **Preserve conditional indexing**: Accept optional pre-built indices (`reference_fasta_fai`, `bwa_index_files`, `bwa_index_tar`, and `bwa_index_dir` in 1.2), guard index tasks with `if (!defined(...))`, and resolve via `select_first([...])`.
 4. **Follow task authoring rules** (strictly enforced by `sprocket.toml` with `deny_warnings = true`):

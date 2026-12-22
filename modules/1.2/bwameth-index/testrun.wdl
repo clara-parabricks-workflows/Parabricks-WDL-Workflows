@@ -1,6 +1,6 @@
 version 1.2
 
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
+import "../../../wilds-wdl-library/modules/ww-testdata/ww-testdata.wdl" as ww_testdata
 import "./bwameth-index.wdl" as bwameth_index_mod
 
 workflow bwameth_index_example {

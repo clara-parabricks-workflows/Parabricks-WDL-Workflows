@@ -50,6 +50,9 @@
     },
     "pb-starfusion": {
       "path": "../../../modules/1.1/pb-starfusion"
+    },
+    "ww-star": {
+      "path": "../../../wilds-wdl-library/modules/ww-star"
     }
   },
   "exclude": [

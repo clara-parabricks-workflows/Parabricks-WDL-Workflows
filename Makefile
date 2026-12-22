@@ -28,7 +28,7 @@ else
   TIERS := $(TYPE)
 endif
 
-.PHONY: help check_sprocket check_uv check_java check_womtool check_cromwell \
+.PHONY: help check_submodules check_sprocket check_uv check_java check_womtool check_cromwell \
 	lint_sprocket lint_miniwdl lint_womtool lint_module_json lint \
 	run_sprocket run_miniwdl run_cromwell run \
 	docs-preview docs-serve docs
@@ -38,6 +38,13 @@ help: ## Show this help message
 	@echo ""
 	@echo "Targets:"
 	@awk 'BEGIN {FS = ":.*##"; printf "\033[36m\033[0m"} /^[a-zA-Z0-9_-]+:.*?##/ { printf "  \033[36m%-20s\033[0m %s\n", $$1, $$2 } /^##@/ { printf "\n\033[1m%s\033[0m\n", substr($$0, 5) } ' $(MAKEFILE_LIST)
+
+check_submodules:
+	@if [ ! -f "wilds-wdl-library/modules/ww-bwa/ww-bwa.wdl" ]; then \
+		echo >&2 "Error: wilds-wdl-library git submodule is not initialized."; \
+		echo >&2 "Run: git submodule update --init --recursive"; \
+		exit 1; \
+	fi
 
 check_sprocket:
 	@if ! command -v sprocket >/dev/null 2>&1; then \
@@ -71,20 +78,20 @@ check_cromwell:
 
 ##@ Linting
 
-lint_sprocket: check_sprocket ## Run sprocket lint across modules and pipelines
+lint_sprocket: check_submodules check_sprocket ## Run sprocket lint across modules and pipelines
 	@echo "Running sprocket lint (VERSION=$(VERSION), TYPE=$(TYPE), NAME=$(NAME))..."
 	@set -e; for tier in $(TIERS); do \
 		for ver in $(WDL_VERSIONS); do \
 			for dir in $$tier/$$ver/$(NAME); do \
 				if [ -d "$$dir" ]; then \
 					echo "Linting $$dir"; \
-					sprocket lint "$$dir"; \
+					sprocket lint --suppress-imports "$$dir"/*.wdl; \
 				fi; \
 			done; \
 		done; \
 	done
 
-lint_miniwdl: check_uv ## Run miniwdl check on WDL 1.1 modules and pipelines
+lint_miniwdl: check_submodules check_uv ## Run miniwdl check on WDL 1.1 modules and pipelines
 	@echo "Running miniwdl check (VERSION=$(VERSION), TYPE=$(TYPE), NAME=$(NAME))..."
 	@set -e; for tier in $(TIERS); do \
 		for ver in $(WDL_VERSIONS); do \
@@ -105,7 +112,7 @@ lint_miniwdl: check_uv ## Run miniwdl check on WDL 1.1 modules and pipelines
 		done; \
 	done
 
-lint_womtool: check_java check_womtool ## Run WOMtool validate on WDL 1.1 modules and pipelines (skips 1.2 and WILDS 1.0 cross-version imports)
+lint_womtool: check_submodules check_java check_womtool ## Run WOMtool validate on WDL 1.1 modules and pipelines (skips 1.2 and WILDS 1.0 cross-version imports)
 	@echo "Running WOMtool validate (VERSION=$(VERSION), TYPE=$(TYPE), NAME=$(NAME))..."
 	@set -e; for tier in $(TIERS); do \
 		for ver in $(WDL_VERSIONS); do \
@@ -142,7 +149,7 @@ lint: lint_sprocket lint_miniwdl lint_womtool lint_module_json ## Run all lintin
 
 ##@ Execution
 
-run_sprocket: check_sprocket ## Run sprocket on testrun WDLs (TARGET=ci|hpc, SPROCKET_CONFIG=path)
+run_sprocket: check_submodules check_sprocket ## Run sprocket on testrun WDLs (TARGET=ci|hpc, SPROCKET_CONFIG=path)
 	@echo "Running sprocket tests (VERSION=$(VERSION), TYPE=$(TYPE), NAME=$(NAME), TARGET=$(TARGET))..."
 	@failed=""; max_attempts=$$(($(NUM_RETRIES) + 1)); \
 	for tier in $(TIERS); do \
@@ -172,7 +179,7 @@ run_sprocket: check_sprocket ## Run sprocket on testrun WDLs (TARGET=ci|hpc, SPR
 		echo "FAILED (sprocket):$$failed"; exit 1; \
 	fi
 
-run_miniwdl: check_uv ## Run miniwdl on WDL 1.1 testrun WDLs (TARGET=ci|hpc)
+run_miniwdl: check_submodules check_uv ## Run miniwdl on WDL 1.1 testrun WDLs (TARGET=ci|hpc)
 	@echo "Running miniwdl tests (VERSION=$(VERSION), TYPE=$(TYPE), NAME=$(NAME), TARGET=$(TARGET))..."
 	@failed=""; \
 	for tier in $(TIERS); do \
@@ -198,7 +205,7 @@ run_miniwdl: check_uv ## Run miniwdl on WDL 1.1 testrun WDLs (TARGET=ci|hpc)
 		echo "FAILED (miniwdl):$$failed"; exit 1; \
 	fi
 
-run_cromwell: check_java check_cromwell ## Run Cromwell on WDL 1.1 testrun WDLs (skips 1.2)
+run_cromwell: check_submodules check_java check_cromwell ## Run Cromwell on WDL 1.1 testrun WDLs (skips 1.2)
 	@echo "Running Cromwell tests (VERSION=$(VERSION), TYPE=$(TYPE), NAME=$(NAME), TARGET=$(TARGET))..."
 	@failed=""; \
 	for tier in $(TIERS); do \
@@ -228,9 +235,9 @@ run: run_sprocket run_miniwdl run_cromwell ## Run all engines on testrun WDLs
 
 ##@ Documentation
 
-docs-preview: check_sprocket ## Build Sprocket HTML documentation locally in docs/
+docs-preview: check_submodules check_sprocket ## Build Sprocket HTML documentation locally in docs/
 	@python3 .github/scripts/make_preambles.py
-	@printf '%s\n' '# Exclude testrun WDLs from docs' 'modules/**/testrun.wdl' 'modules/**/testrun_hpc.wdl' 'pipelines/**/testrun.wdl' 'pipelines/**/testrun_hpc.wdl' 'pipelines/**/testrun_giab.wdl' > .sprocketignore
+	@printf '%s\n' '# Exclude WILDS submodule and testrun WDLs from docs' 'wilds-wdl-library/' 'modules/**/testrun.wdl' 'modules/**/testrun_hpc.wdl' 'pipelines/**/testrun.wdl' 'pipelines/**/testrun_hpc.wdl' 'pipelines/**/testrun_giab.wdl' > .sprocketignore
 	@sprocket dev doc .
 	@python3 .github/scripts/postprocess_docs.py
 	@git checkout -- modules/ pipelines/ 2>/dev/null || true

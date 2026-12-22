@@ -5,7 +5,7 @@
 
 version 1.2
 
-import "https://raw.githubusercontent.com/getwilds/wilds-wdl-library/refs/heads/main/modules/ww-bwa/ww-bwa.wdl" as ww_bwa
+import "../../../wilds-wdl-library/modules/ww-bwa/ww-bwa.wdl" as ww_bwa
 import "../../../modules/1.2/pb-deepvariant-germline/pb-deepvariant-germline.wdl" as pb_deepvariant_germline_mod
 import "../../../modules/1.2/samtools-faidx/samtools-faidx.wdl" as samtools_faidx_mod
 

@@ -1,0 +1,3 @@
+[submodule "wilds-wdl-library"]
+	path = wilds-wdl-library
+	url = https://github.com/getwilds/wilds-wdl-library.git
